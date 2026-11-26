@@ -1,0 +1,195 @@
+FILE references/REC-xmlenc-core1-20130411.html
+SECTIONS
+title		XML Encryption Syntax and Processing Version 1.1
+w3c-recommendation-11-april-2013	title	 W3C  Recommendation 11 April 2013
+abstract	title	Abstract
+sotd	title	Status of This Document
+toc	title	Table of Contents
+sec-Introduction	title	 1.  Introduction
+sec-Editorial	sec-Introduction	 1.1  Editorial and Conformance Conventions
+sec-Design	sec-Introduction	 1.2  Design Philosophy
+sec-Versions	sec-Introduction	 1.3  Versions, Namespaces, URIs, and Identifiers
+sec-Acknowledgements	sec-Introduction	 1.4  Acknowledgements
+sec-Overview	title	 2.  Encryption Overview and Examples
+sec-eg-Granularity	sec-Overview	 2.1  Encryption Granularity
+sec-eg-Element	sec-eg-Granularity	 2.1.1  Encrypting an XML Element
+sec-eg-Element-Content	sec-eg-Granularity	 2.1.2  Encrypting XML Element Content (Elements)
+sec-eg-Element-Content-Character	sec-eg-Granularity	 2.1.3  Encrypting XML Element Content (Character Data)
+sec-eg-Arbitrary-Data	sec-eg-Granularity	 2.1.4  Encrypting Arbitrary Data and XML Documents
+sec-eg-Super-Encryption	sec-eg-Granularity	 2.1.5  Super-Encryption: Encrypting EncryptedData
+sec-Usage	sec-Overview	 2.2   EncryptedData  and  EncryptedKey  Usage
+sec-eg-Symmetric-Key	sec-Usage	 2.2.1   EncryptedData  with Symmetric Key ( KeyName )
+sec-eg-EncryptedKey	sec-Usage	 2.2.2   EncryptedKey              ( ReferenceList ,  ds:RetrievalMethod ,              CarriedKeyName )
+sec-Encryption-Syntax	title	 3.  Encryption Syntax
+sec-EncryptedType	sec-Encryption-Syntax	 3.1  The  EncryptedType  Element
+sec-EncryptionMethod	sec-Encryption-Syntax	 3.2  The  EncryptionMethod  Element
+sec-CipherData	sec-Encryption-Syntax	 3.3  The  CipherData  Element
+sec-CipherReference	sec-CipherData	 3.3.1  The  CipherReference  Element
+sec-EncryptedData	sec-Encryption-Syntax	 3.4  The  EncryptedData  Element
+sec-Extensions-to-KeyInfo	sec-Encryption-Syntax	 3.5  Extensions to  ds:KeyInfo  Element
+sec-EncryptedKey	sec-Extensions-to-KeyInfo	 3.5.1  The  EncryptedKey  Element
+sec-DerivedKey	sec-Extensions-to-KeyInfo	 3.5.2  The  DerivedKey  Element
+sec-ds-RetrievalMethod	sec-Extensions-to-KeyInfo	 3.5.3  The  ds:RetrievalMethod  Element
+sec-ReferenceList	sec-Encryption-Syntax	 3.6  The  ReferenceList  Element
+sec-EncryptionProperties	sec-Encryption-Syntax	 3.7  The  EncryptionProperties  Element
+sec-Processing	title	 4.  Processing Rules
+sec-Intended-Processing	sec-Processing	 4.1  Intended Application Model
+sec-Type-Parameters	sec-Processing	 4.2  Well-known  Type  parameter values
+sec-Processing-Encryption	sec-Processing	 4.3  Encryption
+sec-Processing-Decryption	sec-Processing	 4.4  Decryption
+sec-Processing-XML	sec-Processing	 4.5  XML Encryption
+sec-Decrypt-Imp	sec-Processing-XML	 4.5.1  A Decrypt             Implementation (Non-normative)
+sec-Decrypt-Replace-Imp	sec-Processing-XML	 4.5.2  A Decrypt and Replace Implementation (Non-normative)
+sec-Serializing-XML	sec-Processing-XML	 4.5.3  Serializing XML (Non-normative)
+sec-Default-Namespace-Considerations	sec-Serializing-XML	 4.5.3.1  Default Namespace Considerations
+sec-XML-Attribute-Considerations	sec-Serializing-XML	 4.5.3.2  XML Attribute Considerations
+sec-Text-Wrapping	sec-Processing-XML	 4.5.4  Text Wrapping
+sec-Algorithms	title	 5.  Algorithms
+sec-AlgID	sec-Algorithms	 5.1  Algorithm Identifiers and Implementation Requirements
+sec-Table-of-Algorithms	sec-AlgID	 5.1.1  Table of Algorithms
+sec-Alg-Block	sec-Algorithms	 5.2  Block Encryption Algorithms
+sec-Padding	sec-Alg-Block	 5.2.1  Padding
+sec-tripledes-cbc	sec-Alg-Block	 5.2.2  Triple DES
+sec-AES	sec-Alg-Block	 5.2.3  AES
+sec-AES-GCM	sec-Alg-Block	 5.2.4  AES-GCM
+sec-Alg-Stream	sec-Algorithms	 5.3  Stream Encryption Algorithms
+sec-Alg-KeyDerivation	sec-Algorithms	 5.4  Key Derivation
+sec-ConcatKDF	sec-Alg-KeyDerivation	 5.4.1  ConcatKDF
+sec-PBKDF2	sec-Alg-KeyDerivation	 5.4.2  PBKDF2
+sec-Alg-KeyTransport	sec-Algorithms	 5.5  Key Transport
+sec-RSA-1_5	sec-Alg-KeyTransport	 5.5.1  RSA Version 1.5
+sec-RSA-OAEP	sec-Alg-KeyTransport	 5.5.2  RSA-OAEP
+sec-Alg-KeyAgreement	sec-Algorithms	 5.6  Key Agreement
+sec-DHKeyValue	sec-Alg-KeyAgreement	 5.6.1  Diffie-Hellman Key             Values
+sec-DHKeyAgreement	sec-Alg-KeyAgreement	 5.6.2  Diffie-Hellman             Key Agreement
+sec-DHKeyAgreementExplicitKDF	sec-DHKeyAgreement	 5.6.2.1  Diffie-Hellman Key Agreement with Explicit Key Derivation Functions
+sec-DHKeyAgreementLegacyKDF	sec-DHKeyAgreement	 5.6.2.2  Diffie-Hellman Key Agreement with Legacy Key Derivation Function
+sec-ECCKeyValue	sec-Alg-KeyAgreement	 5.6.3  Elliptic Curve Diffie-Hellman (ECDH) Key             Values
+sec-ECDH-ES	sec-Alg-KeyAgreement	 5.6.4  Elliptic Curve Diffie-Hellman (ECDH)             Key Agreement (Ephemeral-Static Mode)
+sec-Alg-SymmetricKeyWrap	sec-Algorithms	 5.7  Symmetric Key Wrap
+sec-kw-tripledes	sec-Alg-SymmetricKeyWrap	 5.7.1  CMS Triple DES Key Wrap
+sec-kw-aes	sec-Alg-SymmetricKeyWrap	 5.7.2  AES KeyWrap
+sec-Alg-MessageDigest	sec-Algorithms	 5.8  Message Digest
+sec-SHA1	sec-Alg-MessageDigest	 5.8.1  SHA1
+sec-SHA256	sec-Alg-MessageDigest	 5.8.2  SHA256
+sec-SHA384	sec-Alg-MessageDigest	 5.8.3  SHA384
+sec-SHA512	sec-Alg-MessageDigest	 5.8.4  SHA512
+sec-RIPEMD-160	sec-Alg-MessageDigest	 5.8.5  RIPEMD-160
+sec-Alg-Canonicalition	sec-Algorithms	 5.9  Canonicalization
+sec-Inclusive-Canonicalization	sec-Alg-Canonicalition	 5.9.1  Inclusive             Canonicalization
+sec-Exclusive-Canonicalization	sec-Alg-Canonicalition	 5.9.2  Exclusive             Canonicalization
+sec-Security	title	 6.  Security Considerations
+sec-chosen-ciphertext-attacks	sec-Security	 6.1  Chosen-Ciphertext Attacks
+sec-edata-attacks	sec-chosen-ciphertext-attacks	 6.1.1   Attacks against the encrypted data ( <EncryptedData>  part)
+sec-bleichenbacher-attack	sec-chosen-ciphertext-attacks	 6.1.2  Attacks against the encrypted key (Bleichenbacher's Million             question attack on PKCS#1.5)
+sec-backwards-compatibility-attacks	sec-chosen-ciphertext-attacks	 6.1.3  Backwards Compatibility Attacks
+sec-Sign-with-Encrypt	sec-Security	 6.2  Relationship to XML Digital Signatures
+sec-InformationRevealed	sec-Security	 6.3  Information Revealed
+sec-Nonce	sec-Security	 6.4  Nonce and IV (Initialization Value or Vector)
+sec-Denial	sec-Security	 6.5  Denial of Service
+sec-Unsafe-Content	sec-Security	 6.6  Unsafe Content
+sec-Errors	sec-Security	 6.7  Error Messages
+sec-TimingAttacks	sec-Security	 6.8  Timing Attacks
+sec-cbcBlockEncryptionAttacks	sec-Security	 6.9  CBC Block Encryption Vulnerability
+sec-Conformance	title	 7.  Conformance
+sec-MediaType	title	 8.  XML Encryption Media Type
+sec-MediaType-Introduction	sec-MediaType	 8.1  Introduction
+sec-MediaType-Registration	sec-MediaType	 8.2  application/xenc+xml Registration
+sec-Schema	title	 9.  Schema
+sec-xsdSchema	sec-Schema	 9.1  XSD Schema
+sec-rngSchema	sec-Schema	 9.2  RNG Schema
+reserved-algorithm-identifiers	title	 A.  Reserved Algorithm Identifiers
+sec-kw-aes-with-pad	reserved-algorithm-identifiers	 A.1  AES KeyWrap with Padding
+references	title	 B.  References
+normative-references	references	 B.1  Normative references
+informative-references	references	 B.2  Informative references
+PRODUCTIONS
+43	content	sec-Type-Parameters
+PROVISIONS
+sec-Editorial	MUST	The key words " MUST ", " MUST NOT ", " REQUIRED ", " SHALL ", " SHALL NOT ", " SHOULD ", " SHOULD NOT ", " RECOMMENDED ", " MAY ", and " OPTIONAL " in this specification are to be interpreted as described in [ RFC2119 ]: "They MUST only be used where it is actually required for interoperation or to limit behavior which has potential for causing harm (e.g., limiting retransmissions)" Consequently, we use these capitalized keywords to unambiguously specify requirements over protocol and application features and behavior that affect the interoperability and security of implementations.
+sec-Editorial	REQUIRED	Compliance with the XML-namespace specification [ XML-NAMES ] is described as " REQUIRED ".
+sec-Versions	MUST	Implementations of this specification MUST use the following XML namespace URIs: URI namespace prefix XML internal entity http://www.w3.org/2001/04/xmlenc# default namespace , xenc: <!ENTITY xenc "http://www.w3.org/2001/04/xmlenc#"> http://www.w3.org/2009/xmlenc11# xenc11: <!ENTITY xenc11 "http://www.w3.org/2009/xmlenc11#"> The http://www.w3.org/2001/04/xmlenc# ( xenc: ) namespace was introduced in version 1.0 of this specification.
+sec-eg-Arbitrary-Data	SHOULD	xml version = "1.0" ?> <EncryptedData xmlns = "http://www.w3.org/2001/04/xmlenc#" MimeType = "text/xml" > <CipherData> <CipherValue> A23B45C56 </CipherValue> </CipherData> </EncryptedData> Where appropriate, such as in the case of encrypting an entire EXI stream, the Type attribute SHOULD be provided and indicate the use of EXI.
+sec-eg-Arbitrary-Data	MAY	The optional MimeType MAY be used to record the actual (non-EXI-encoded) type, but is not necessary and may be omitted, as in the following EXI encryption example: Example 7 <?
+sec-Encryption-Syntax	MUST	Features described in this section MUST be implemented unless otherwise noted.
+sec-EncryptedType	MUST	Implementations MUST generate laxly schema valid [ XMLSCHEMA-1 ], [ XMLSCHEMA-2 ] EncryptedData or EncryptedKey elements as specified by the subsequent schema declarations.
+sec-EncryptedType	SHOULD	(Note the laxly schema valid generation means that the content permitted by xsd:ANY need not be valid.) Implementations SHOULD create these XML structures ( EncryptedType elements and their descendants/content) in Normalization Form C [ NFC ].
+sec-EncryptionMethod	MUST	(We rely upon the ANY schema construct because it is not possible to specify element content based on the value of an attribute.) The presence of any child element under EncryptionMethod that is not permitted by the algorithm or the presence of a KeySize child inconsistent with the algorithm MUST be treated as an error.
+sec-CipherReference	OPTIONAL	Should the CipherReference element contain an OPTIONAL sequence of Transform s, the data resulting from dereferencing the URI is transformed as specified so as to yield the intended cipher value.
+sec-CipherReference	MUST	For example, if the relevant cipher value is captured within a CipherValue element within a different XML document, the CipherReference might look as follows: Example 13 <CipherReference URI = "http://www.example.com/CipherValues.xml" > <Transforms> <ds:Transform Algorithm = "http://www.w3.org/TR/1999/REC-xpath-19991116" > <ds:XPath xmlns:xenc = "http://www.w3.org/2001/04/xmlenc#" > self::text()[parent::enc:CipherValue[@Id="example1"]] </ds:XPath> </ds:Transform> <ds:Transform Algorithm = "http://www.w3.org/2000/09/xmldsig#base64" /> </Transforms> </CipherReference> Implementations MUST support the CipherReference feature and the same URI encoding, dereferencing, scheme, and HTTP response codes as that of [ XMLDSIG-CORE1 ].
+sec-CipherReference	OPTIONAL	The Transform feature and particular transform algorithms are OPTIONAL .
+sec-Extensions-to-KeyInfo	MAY	All of the child elements of ds: KeyInfo specified in [ XMLDSIG-CORE1 ] MAY be used as qualified: Support for ds:KeyValue is OPTIONAL and may be used to transport public keys, such as Diffie-Hellman Key Values ( section 5.6.1 Diffie-Hellman Key Values ).
+sec-Extensions-to-KeyInfo	RECOMMENDED	(Including the plaintext decryption key, whether a private key or a secret key, is obviously NOT RECOMMENDED .) Support of ds:KeyName to refer to an EncryptedKey CarriedKeyName is RECOMMENDED .
+sec-Extensions-to-KeyInfo	REQUIRED	Support for same document ds:RetrievalMethod is REQUIRED .
+sec-Extensions-to-KeyInfo	MUST	In addition, we provide two additional child elements: applications MUST support EncryptedKey ( section 3.5.1 The EncryptedKey Element ) and MAY support AgreementMethod ( section 5.6 Key Agreement ).
+sec-EncryptedKey	MUST	The value of the key MUST be the same in all EncryptedKey elements identified with the same CarriedKeyName label within a single XML document.
+sec-DerivedKey	MUST	The value of the master key MUST be the same in all DerivedKey elements identified with the same MasterKeyName label within a single XML document.
+sec-Intended-Processing	REQUIRED	An Encryptor or Decryptor that implements the intended processing model is NOT REQUIRED to ensure that the resulting XML is schema-valid for the hosting XML format.
+sec-Intended-Processing	MUST	If XML processing is handled inside the Encryptor and Decryptor, and the Type attribute values for element and content cleartext are used, then the Encryptor and Decryptor MUST ensure that the XML cleartext is serialized as UTF-8 before encryption, and -- if needed -- converted back to whatever other encoding might be used by the surrounding XML context.
+sec-Type-Parameters	MUST	For interoperability purposes, the following types MUST be implemented such that an implementation will be able to take as input and yield as output data matching the production rules 39 and 43 from [ XML10 ]: element ' http://www.w3.org/2001/04/xmlenc#Element ' "[39]&nbsp; element ::= EmptyElemTag | STag content ETag " content &nbsp;' http://www.w3.org/2001/04/xmlenc#Content ' "[43] content ::= CharData ?
+sec-Type-Parameters	OPTIONAL	(( element | Reference | CDSect | PI | Comment ) CharData ?)*" Support for the following type is OPTIONAL for Encryptors and Decryptors: http://www.w3.org/2009/xmlenc11#EXI Presence of this Type indicates that the cleartext is an EXI stream [ EXI ].
+sec-Type-Parameters	MAY	Encryptors and Decryptors that support this type MAY operate directly on (parts of) EXI streams.
+sec-Type-Parameters	SHOULD	Encryptors and Decryptors SHOULD handle unknown or empty Type attribute values as a signal that the cleartext is to be handled as an opaque octet-stream, whose specific processing is up to the invoking application.
+sec-Type-Parameters	SHOULD	In this case, the Type , MimeType and Encoding parameters SHOULD be treated as opaque data whose appropriate processing is up to the application.
+sec-Processing-Encryption	MUST	If the cleartext is of type element or content , the data MUST be serialized in UTF-8 as specified in [ XML10 ], using Normal Form C [ NFC ].
+sec-Processing-Encryption	MUST	For each data item to be encrypted as an EncryptedData or EncryptedKey element, the encryptor MUST : Obtain (or derive) and (optionally) represent the key.
+sec-Processing-Encryption	SHOULD	Unless the decryptor will implicitly know the type of the encrypted data, the encryptor SHOULD set the Type to indicate the intended interpretation of the cleartext data.
+sec-Processing-Encryption	MAY	If the data is a simple octet sequence it MAY be described with the MimeType and Encoding attributes.
+sec-Processing-Decryption	MUST	For each EncryptedData or EncryptedKey to be decrypted, the decryptor MUST : Determine the algorithm, parameters and key information to be used.
+sec-Processing-XML	OPTIONAL	These sections are non-normative and OPTIONAL to implementers of this specification, but they may be normatively referenced by and be required by other specifications that require a consistent processing for applications, such as [ XMLENC-DECRYPT ].
+sec-Decrypt-Replace-Imp	MUST	Since [ XPATH ] does not define methods of replacing node-sets from different documents, the result MUST be equivalent to replacing e with the octet stream resulting from its decryption in the serialized form of X and re-parsing the document.
+sec-Default-Namespace-Considerations	SHOULD	In section 4.3 Encryption (step 3.1), when serializing an XML fragment special care SHOULD be taken with respect to default namespaces.
+sec-Default-Namespace-Considerations	MAY	To solve this problem, a canonicalization algorithm MAY be augmented as follows for use as an XML encryption serializer: A default namespace declaration with an empty value (i.e., xmlns="" ) SHOULD be emitted where it would normally be suppressed by the canonicalization algorithm.
+sec-XML-Attribute-Considerations	SHOULD	Consequently, applications SHOULD ensure (1) fragments that are to be encrypted are not dependent on XML attributes, or (2) if they are dependent and the resulting document is intended to be valid [ XML10 ], the fragment's definition permits the presence of the attributes and that the attributes have non-empty values.
+sec-Text-Wrapping	MUST	In the above steps, the document type declaration and dummy element tags MUST be encoded in UTF-8.
+sec-AlgID	SHOULD	Such parameter child elements have descriptive element names, which are frequently algorithm specific, and SHOULD be in the same namespace as this XML Encryption specification, the XML Signature specification, or in an algorithm specific namespace.
+sec-AlgID	REQUIRED	Levels of requirement specified, such as " REQUIRED " or " OPTIONAL ", refer to implementation, not use.
+sec-Table-of-Algorithms	REQUIRED	Block Encryption REQUIRED TRIPLEDES http://www.w3.org/2001/04/xmlenc#tripledes-cbc REQUIRED AES-128 http://www.w3.org/2001/04/xmlenc#aes128-cbc REQUIRED AES-256 http://www.w3.org/2001/04/xmlenc#aes256-cbc REQUIRED AES128-GCM http://www.w3.org/2009/xmlenc11#aes128-gcm OPTIONAL AES-192 http://www.w3.org/2001/04/xmlenc#aes192-cbc OPTIONAL AES192-GCM http://www.w3.org/2009/xmlenc11#aes192-gcm OPTIONAL AES256-GCM http://www.w3.org/2009/xmlenc11#aes256-gcm Note: Use of AES GCM is strongly recommended over any CBC block encryption algorithms as recent advances in cryptanalysis [ XMLENC-CBC-ATTACK ][ XMLENC-CBC-ATTACK-COUNTERMEASURES ] have cast doubt on the ability of CBC block encryption algorithms to protect plain text when used with XML Encryption.
+sec-Table-of-Algorithms	REQUIRED	Key Derivation REQUIRED ConcatKDF http://www.w3.org/2009/xmlenc11#ConcatKDF OPTIONAL PBKDF2 http://www.w3.org/2009/xmlenc11#pbkdf2 Key Transport REQUIRED RSA-OAEP (including MGF1 with SHA1) http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p Optional RSA-OAEP http://www.w3.org/2009/xmlenc11#rsa-oaep OPTIONAL RSA-v1.5 (see RSA-v1.5 security note ) http://www.w3.org/2001/04/xmlenc#rsa-1_5 Key Agreement REQUIRED Elliptic Curve Diffie-Hellman (Ephemeral-Static mode) http://www.w3.org/2009/xmlenc11#ECDH-ES OPTIONAL Diffie-Hellman Key Agreement (Ephemeral-Static mode) with Legacy Key Derivation Function http://www.w3.org/2001/04/xmlenc#dh OPTIONAL Diffie-Hellman Key Agreement (Ephemeral-Static mode) with explicit Key Derivation Functions http://www.w3.org/2009/xmlenc11#dh-es Symmetric Key Wrap REQUIRED TRIPLEDES KeyWrap http://www.w3.org/2001/04/xmlenc#kw-tripledes REQUIRED AES-128 KeyWrap http://www.w3.org/2001/04/xmlenc#kw-aes128 REQUIRED AES-256 KeyWrap http://www.w3.org/2001/04/xmlenc#kw-aes256 OPTIONAL AES-192 KeyWrap http://www.w3.org/2001/04/xmlenc#kw-aes192 Message Digest REQUIRED SHA1 ( Use is DISCOURAGED ; see below).
+sec-Table-of-Algorithms	REQUIRED	http://www.w3.org/2000/09/xmldsig#sha1 REQUIRED SHA256 http://www.w3.org/2001/04/xmlenc#sha256 OPTIONAL SHA384 http://www.w3.org/2001/04/xmlenc#sha384 OPTIONAL SHA512 http://www.w3.org/2001/04/xmlenc#sha512 OPTIONAL RIPEMD-160 http://www.w3.org/2001/04/xmlenc#ripemd160 Canonicalization OPTIONAL Canonical XML 1.0 (omit comments) http://www.w3.org/TR/2001/REC-xml-c14n-20010315 OPTIONAL Canonical XML 1.0 (with comments) http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments OPTIONAL Canonical XML 1.1 (omit comments) http://www.w3.org/2006/12/xml-c14n11 OPTIONAL Canonical XML 1.1 (with comments) http://www.w3.org/2006/12/xml-c14n11#WithComments OPTIONAL Exclusive XML Canonicalization 1.0 (omit comments) http://www.w3.org/2001/10/xml-exc-c14n# OPTIONAL Exclusive XML Canonicalization 1.0 (with comments) http://www.w3.org/2001/10/xml-exc-c14n#WithComments Encoding REQUIRED base64 ( *note ) http://www.w3.org/2000/09/xmldsig#base64 Transforms REQUIRED base64 ( *note ) http://www.w3.org/2000/09/xmldsig#base64 *note: The same URI is used to identify base64 both in "encoding" context (e.g.
+sec-Alg-Stream	MUST	If the size of the key to be used is apparent and disagrees with the KeySize parameter, an error MUST be returned.
+sec-ConcatKDF	MUST	Compliant implementations MUST support SHA-256 and SHA-1 (support for SHA-1 is present only for backwards-compatibility reasons).
+sec-ConcatKDF	OPTIONAL	Support for SHA-384 and SHA-512 is OPTIONAL .
+sec-ConcatKDF	MUST	Their presence is optional but AlgorithmID , PartyVInfo and PartyUInfo MUST be present for applications that need to comply with [ SP800-56A ].
+sec-ConcatKDF	MUST	The following padding and encoding method MUST be used when encoding bitstring values for the AlgorithmID , PartyUInfo , PartyVInfo , SuppPubInfo and SuppPrivInfo : The bitstring is divided into octets using big-endian encoding.
+sec-ConcatKDF	SHALL	The concatenation SHALL be done using the original, unpadded bit string values.” Applications MUST also verify that these attributes, in an application-specific way not defined in this document, identify algorithms and parties in accordance with NIST SP800-56.
+sec-ConcatKDF	RECOMMENDED	In this example, the bitstring value of AlgorithmID is 00000000 , the bitstring value of PartyUInfo is 11011 and the bitstring value of PartyVInfo is 11010 : Example 25 <xenc11:DerivedKey xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns:ds = "http://www.w3.org/2000/09/xmldsig#" xmlns:xenc = "http://www.w3.org/2001/04/xmlenc#" xmlns:xenc11 = "http://www.w3.org/2009/xmlenc11#" > <xenc11:KeyDerivationMethod Algorithm = "http://www.w3.org/2009/xmlenc11#ConcatKDF" > <xenc11:ConcatKDFParams AlgorithmID = "0000" PartyUInfo = "03D8" PartyVInfo = "03D0" > <ds:DigestMethod Algorithm = "http://www.w3.org/2001/04/xmlenc#sha256" /> </xenc11:ConcatKDFParams> </xenc11:KeyDerivationMethod> <xenc:ReferenceList> <xenc:DataReference URI = "#ED" /> </xenc:ReferenceList> <xenc11:MasterKeyName> Our other secret </xenc11:MasterKeyName> </xenc11:DerivedKey> Note While any bit string can be used with ConcatKDF, it is RECOMMENDED to keep byte aligned for greatest interoperability.
+sec-PBKDF2	RECOMMENDED	Whereas HMAC-SHA1 is the default PRF algorithm in [ PKCS5 ], use of HMAC-SHA256 is RECOMMENDED by this specification (see [ XMLDSIG-CORE1 ], [ HMAC ]).
+sec-RSA-1_5	MUST	Implementations MUST support this key transport algorithm for transporting 192-bit TRIPLEDES keys.
+sec-RSA-1_5	OPTIONAL	Support of this algorithm for transporting other keys is OPTIONAL .
+sec-RSA-1_5	RECOMMENDED	RSA-OAEP is RECOMMENDED for the transport of AES keys.
+sec-RSA-1_5	RECOMMENDED	Example 30 <CipherData> <CipherValue> IWijxQjUrcXBYoCei4QxjWo9Kg8D3p9tlWoT4 t0/gyTE96639In0FZFY2/rvP+/bMJ01EArmKZsR5VW3rwoPxw= </CipherValue> </CipherData> (Note: A newline has been added to the CipherValue to fit on this page, but is not part of value.) Note: Implementation of RSA v1.5 is NOT RECOMMENDED due to security risks associated with the algorithm.
+sec-RSA-OAEP	MUST NOT	In this case the optional xenc11:MGF element of the xenc:EncryptionMethod element MUST NOT be provided.
+sec-RSA-OAEP	SHOULD	The message digest function SHOULD be specified using the Algorithm attribute of the ds:DigestMethod child element of the xenc:EncryptionMethod element.
+sec-RSA-OAEP	MAY	The optional RSA-OAEP PSourceAlgorithm parameter value MAY be explicitly provided by placing the base64 encoded octets in the xenc:OAEPparams XML element.
+sec-RSA-OAEP	MUST	Implementations MUST implement RSA-OAEP for the transport of all key types and sizes that are mandatory to implement for symmetric encryption.
+sec-RSA-OAEP	MAY	They MAY implement RSA-OAEP for the transport of other keys.
+sec-Alg-KeyAgreement	MUST	In cases where this EncryptionMethod algorithm URI is insufficient to determine the key length, a KeySize MUST have been included.
+sec-DHKeyAgreement	MUST	Leading zero bytes MUST be maintained in ZZ so it will be the same length, in bytes, as p .
+sec-DHKeyAgreement	MUST	The size of p MUST be at least 512 bits and g at least 160 bits.
+sec-DHKeyAgreement	OPTIONAL	Implementation of Diffie-Hellman key agreement is OPTIONAL .
+sec-DHKeyAgreement	MUST	However, if implemented, such implementations MUST support the Legacy Key Derivation Function and SHOULD support Diffie-Hellman with explicit Key Derivation Functions An example of a DH AgreementMethod element using the Legacy Key Derivation Function (Section 5.6.2.2) is as follows: Example 35 <AgreementMethod Algorithm = "http://www.w3.org/2001/04/xmlenc#dh" ds:xmlns = "http://www.w3.org/2000/09/xmldsig#" > <KA-Nonce> Zm9v </KA-Nonce> <ds:DigestMethod Algorithm = "http://www.w3.org/2000/09/xmldsig#sha1" /> <OriginatorKeyInfo> <ds:X509Data> <ds:X509Certificate> ...
+sec-DHKeyAgreementExplicitKDF	RECOMMENDED	Identifier: http://www.w3.org/2009/xmlenc11#dh-es It is RECOMMENDED that the shared key material for a Diffie-Hellman key agreement be calculated from the Diffie-Hellman shared secret using a key derivation function (KDF) in accordance with Section 5.4 .
+sec-DHKeyAgreementLegacyKDF	MUST	In order to guarantee interoperability, implementations that choose to implement Diffie-Hellman MUST support the use of the Diffie-Hellman Legacy KDF defined in this section.
+sec-ECCKeyValue	MUST	Note that if the curve parameters are explicitly stated using the ECParameters element, then the Cofactor element MUST be included.
+sec-ECDH-ES	REQUIRED	Compliant implementations are REQUIRED to support ECDH-ES key agreement using the P-256 prime curve specified in Section D.2.3 of FIPS 186-3 [ FIPS-186-3 ].
+sec-ECDH-ES	REQUIRED	(This is the same curve that is REQUIRED in XML Signature 1.1 to be supported for the ECDSAwithSHA256 algorithm.) It is further RECOMMENDED that implementations also support the P-384 and P-521 prime curves for ECDH-ES; these curves are defined in Sections D.2.4 and D.2.5 of FIPS 186-3, respectively.
+sec-ECDH-ES	MUST	While applications may define other KDFs, compliant implementations MUST implement ConcatKDF (see section 5.4.1 ConcatKDF ).
+sec-kw-tripledes	MUST	Identifiers: http://www.w3.org/2001/04/xmlenc#kw-tripledes XML Encryption implementations MUST support TRIPLEDES wrapping of 168 bit keys as described in [ CMS-WRAP ] and may optionally support TRIPLEDES wrapping of other keys.
+sec-kw-aes	REQUIRED	128 bit AES Key Encrypting Key Implementation of wrapping 128 bit keys REQUIRED .
+sec-kw-aes	OPTIONAL	Wrapping of other key sizes OPTIONAL .
+sec-kw-aes	OPTIONAL	192 bit AES Key Encrypting Key All support OPTIONAL .
+sec-kw-aes	REQUIRED	256 bit AES Key Encrypting Key Implementation of wrapping 256 bit keys REQUIRED .
+sec-kw-aes	OPTIONAL	Wrapping of other key sizes OPTIONAL .
+sec-Alg-MessageDigest	REQUIRED	Therefore, SHA-1 support is REQUIRED in this specification only for backwards-compatibility reasons.
+sec-backwards-compatibility-attacks	SHOULD	Accordingly, in situations where an attacker may be able to mount chosen-ciphertext attacks, we recommend the following to implementers: Implementations SHOULD always use a different public key pair for data confidentiality and for data integrity functionality.
+sec-backwards-compatibility-attacks	SHOULD NOT	Implementations using symmetric keys SHOULD NOT use the same key material for different algorithms, even if serving the same purpose.
+sec-backwards-compatibility-attacks	SHOULD	Implementations that plan to use the same symmetric key for both confidentiality and integrity functions SHOULD use it as the basis for a key derivation producing different keys for those functions.
+sec-backwards-compatibility-attacks	SHOULD	Implementations SHOULD restrict algorithm usage to algorithms known to be secure in the face of chosen-ciphertext attacks (RSA-OAEP, AES-GCM).
+sec-backwards-compatibility-attacks	SHOULD	In that case, documents containing RSA-PKCS#1 v1.5 [ XMLENC-PKCS15-ATTACK ] and AES-CBC [ XMLENC-CBC-ATTACK ] ciphertexts SHOULD be rejected without decryption.
+sec-Errors	SHOULD NOT	Implementations SHOULD NOT provide detailed error responses related to security algorithm processing.
+sec-TimingAttacks	SHOULD	Implementers SHOULD ensure that distinct errors detected during security algorithm processing do not consume systematically different amounts of processing time from each other.
+sec-TimingAttacks	SHOULD	Implementers SHOULD consult the technical literature for more details on specific attacks and recommended countermeasures.
+sec-TimingAttacks	SHOULD	Deployments SHOULD treat as suspect inputs when a large number of security algorithm processing errors are detected within a short period of time, especially in messages from the same origin.
+sec-Conformance	MUST	An implementation is conformant to this specification if it successfully generates syntax according to the schema definitions and satisfies all MUST / REQUIRED / SHALL requirements, including algorithm support and processing .
+sec-MediaType-Registration	MUST	The application/xenc+xml type name MUST only be used for data objects in which the root element is from the XML Encryption namespace.
