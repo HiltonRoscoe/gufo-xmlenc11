@@ -1,0 +1,51 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xmlenc#foundational-cq> a owl:Ontology ;
+    dc:title "XML Encryption 1.1 spine competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, and XML Signature 1.1. The absence of a domain class is a check of the spine file, not an open-world question."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlenc#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlenc#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-imports-xmldsig> a cq:Question ;
+    cq:id "imports-xmldsig" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlenc#> owl:imports <https://hiltonroscoe.com/ns/gufo/xmldsig#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-imports-xmldsig-signature> a cq:Question ;
+    cq:id "imports-xmldsig-signature" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlenc#> owl:imports <https://hiltonroscoe.com/ns/gufo/xmldsig#signature> }
+        """ .

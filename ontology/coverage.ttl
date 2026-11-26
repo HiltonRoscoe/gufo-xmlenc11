@@ -1,0 +1,627 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#coverage> a owl:Ontology ;
+    dc:title "XML Encryption 1.1 clause coverage"@en ;
+    rdfs:comment "One entry per manifest leaf. Encoded entries name a class in ontology/encryption.ttl. Recorded entries say which citation or imported class covers the section. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlenc:Coverage-001-title a cov:ClauseCoverage ;
+    cov:clauseNumber "title" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:XmlEncryptionRecommendation ;
+    rdfs:label "title coverage" .
+
+xmlenc:Coverage-002-w3c-recommendation-11-april-2013 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:XmlEncryptionRecommendation ;
+    rdfs:label "w3c-recommendation-11-april-2013 coverage" .
+
+xmlenc:Coverage-003-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:XmlEncryptionLanguage ;
+    rdfs:label "abstract coverage" .
+
+xmlenc:Coverage-004-sotd a cov:ClauseCoverage ;
+    cov:clauseNumber "sotd" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status section names the Recommendation track and the patent policy. The publication is xmlenc:XmlEncryptionRecommendation. The status section adds no encryption class." ;
+    rdfs:label "sotd coverage" .
+
+xmlenc:Coverage-005-toc a cov:ClauseCoverage ;
+    cov:clauseNumber "toc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table of contents is navigation. It states no encryption class." ;
+    rdfs:label "toc coverage" .
+
+xmlenc:Coverage-006-sec-Introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:XmlEncryptionRecommendation ;
+    rdfs:label "sec-Introduction coverage" .
+
+xmlenc:Coverage-007-sec-Editorial a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Editorial" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionApplication ;
+    rdfs:label "sec-Editorial coverage" .
+
+xmlenc:Coverage-008-sec-Design a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Design" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The design philosophy explains granularity and super-encryption. The element is xmlenc:EncryptedDataElement and the ciphertext is the quality xmlenc:CiphertextValue. The philosophy adds no further class." ;
+    rdfs:label "sec-Design coverage" .
+
+xmlenc:Coverage-009-sec-Versions a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Versions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionNamespace ;
+    rdfs:label "sec-Versions coverage" .
+
+xmlenc:Coverage-010-sec-Acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The acknowledgements name contributors. They state no encryption class." ;
+    rdfs:label "sec-Acknowledgements coverage" .
+
+xmlenc:Coverage-011-sec-Overview a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Overview" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The overview introduces the examples that follow. The element those examples illustrate is xmlenc:EncryptedDataElement." ;
+    rdfs:label "sec-Overview coverage" .
+
+xmlenc:Coverage-012-sec-eg-Granularity a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Granularity" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The granularity overview introduces element, content, and octet encryption. The carrier is xmlenc:EncryptedDataElement. The overview adds no document class." ;
+    rdfs:label "sec-eg-Granularity coverage" .
+
+xmlenc:Coverage-013-sec-eg-Element a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example replaces one element with xmlenc:EncryptedDataElement. The plaintext classification is xmlenc:PlaintextClassification. The example is not a second element class and not a document." ;
+    rdfs:label "sec-eg-Element coverage" .
+
+xmlenc:Coverage-014-sec-eg-Element-Content a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Element-Content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example replaces element content with xmlenc:EncryptedDataElement. The carrier aligns with the XML element and is not a document." ;
+    rdfs:label "sec-eg-Element-Content coverage" .
+
+xmlenc:Coverage-015-sec-eg-Element-Content-Character a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Element-Content-Character" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example encrypts character data inside element content. The carrier is xmlenc:EncryptedDataElement. The character data is not a second class." ;
+    rdfs:label "sec-eg-Element-Content-Character coverage" .
+
+xmlenc:Coverage-016-sec-eg-Arbitrary-Data a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Arbitrary-Data" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example encrypts arbitrary octets or an XML document. The carrier is xmlenc:EncryptedDataElement. There is no document class in this namespace, and the octets are the ciphertext quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-eg-Arbitrary-Data coverage" .
+
+xmlenc:Coverage-017-sec-eg-Super-Encryption a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Super-Encryption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Super-encryption encrypts an EncryptedData element. The event is still xmlenc:Encryption and the carrier is still xmlenc:EncryptedDataElement. The example adds no second event." ;
+    rdfs:label "sec-eg-Super-Encryption coverage" .
+
+xmlenc:Coverage-018-sec-Usage a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Usage" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The usage overview introduces encrypted data and encrypted keys. Those elements are xmlenc:EncryptedDataElement and xmlenc:EncryptedKeyElement." ;
+    rdfs:label "sec-Usage coverage" .
+
+xmlenc:Coverage-019-sec-eg-Symmetric-Key a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-Symmetric-Key" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The symmetric-key example names a key inside the imported key-information element. The carrier is xmlenc:EncryptedDataElement. The example adds no second key class." ;
+    rdfs:label "sec-eg-Symmetric-Key coverage" .
+
+xmlenc:Coverage-020-sec-eg-EncryptedKey a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-eg-EncryptedKey" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example shows an encrypted key, a reference list, retrieval, and a carried key name. The element is xmlenc:EncryptedKeyElement. Retrieval stays on the imported key-information element and is not a second class." ;
+    rdfs:label "sec-eg-EncryptedKey coverage" .
+
+xmlenc:Coverage-021-sec-Encryption-Syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Encryption-Syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "sec-Encryption-Syntax coverage" .
+
+xmlenc:Coverage-022-sec-EncryptedType a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EncryptedType" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptedTypeElement ;
+    rdfs:label "sec-EncryptedType coverage" .
+
+xmlenc:Coverage-023-sec-EncryptionMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EncryptionMethod" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionMethodElement ;
+    rdfs:label "sec-EncryptionMethod coverage" .
+
+xmlenc:Coverage-024-sec-CipherData a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CipherData" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:CiphertextValue ;
+    rdfs:label "sec-CipherData coverage" .
+
+xmlenc:Coverage-025-sec-CipherReference a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CipherReference" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:CipherReferenceElement ;
+    rdfs:label "sec-CipherReference coverage" .
+
+xmlenc:Coverage-026-sec-EncryptedData a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EncryptedData" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptedDataElement ;
+    rdfs:label "sec-EncryptedData coverage" .
+
+xmlenc:Coverage-027-sec-Extensions-to-KeyInfo a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Extensions-to-KeyInfo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Key information is the imported xmldsig:KeyInfoElement, which is not redeclared. Implementations must support xmlenc:EncryptedKeyElement inside it, and same-document retrieval stays on that imported element. Agreement is xmlenc:AgreementMethodElement. No signature class is redeclared." ;
+    rdfs:label "sec-Extensions-to-KeyInfo coverage" .
+
+xmlenc:Coverage-028-sec-EncryptedKey a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EncryptedKey" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptedKeyElement ;
+    rdfs:label "sec-EncryptedKey coverage" .
+
+xmlenc:Coverage-029-sec-DerivedKey a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DerivedKey" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:DerivedKeyElement ;
+    rdfs:label "sec-DerivedKey coverage" .
+
+xmlenc:Coverage-030-sec-ds-RetrievalMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ds-RetrievalMethod" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Retrieval of key information is the imported xmldsig:KeyInfoElement. Same-document retrieval is required of that element. This ontology does not redeclare a retrieval class." ;
+    rdfs:label "sec-ds-RetrievalMethod coverage" .
+
+xmlenc:Coverage-031-sec-ReferenceList a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ReferenceList" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:ReferenceListElement ;
+    rdfs:label "sec-ReferenceList coverage" .
+
+xmlenc:Coverage-032-sec-EncryptionProperties a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EncryptionProperties" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionPropertiesElement ;
+    rdfs:label "sec-EncryptionProperties coverage" .
+
+xmlenc:Coverage-033-sec-Processing a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Processing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The processing overview names encryption and decryption. Those events are xmlenc:Encryption and xmlenc:Decryption. The overview adds no further class." ;
+    rdfs:label "sec-Processing coverage" .
+
+xmlenc:Coverage-034-sec-Intended-Processing a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Intended-Processing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The intended model is the application xmlenc:EncryptionApplication performing xmlenc:Encryption and xmlenc:Decryption. Schema validity of a host document is not required and is not a document class. When element or content plaintext is serialized inside the application, the serialization is still the encryption event." ;
+    rdfs:label "sec-Intended-Processing coverage" .
+
+xmlenc:Coverage-035-sec-Type-Parameters a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Type-Parameters" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:PlaintextClassification ;
+    rdfs:label "sec-Type-Parameters coverage" .
+
+xmlenc:Coverage-036-sec-Processing-Encryption a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Processing-Encryption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:Encryption ;
+    rdfs:label "sec-Processing-Encryption coverage" .
+
+xmlenc:Coverage-037-sec-Processing-Decryption a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Processing-Decryption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:Decryption ;
+    rdfs:label "sec-Processing-Decryption coverage" .
+
+xmlenc:Coverage-038-sec-Processing-XML a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Processing-XML" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Encrypting XML is the event xmlenc:Encryption applied to serialized octets. The carrier is xmlenc:EncryptedDataElement. This section adds no document class." ;
+    rdfs:label "sec-Processing-XML coverage" .
+
+xmlenc:Coverage-039-sec-Decrypt-Imp a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Decrypt-Imp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The non-normative decrypt sketch is the event xmlenc:Decryption. The ciphertext read is the quality xmlenc:CiphertextValue. The sketch adds no second event." ;
+    rdfs:label "sec-Decrypt-Imp coverage" .
+
+xmlenc:Coverage-040-sec-Decrypt-Replace-Imp a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Decrypt-Replace-Imp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The non-normative replace sketch must yield the same octets as decrypting the element and reparsing the host serialization. That event is xmlenc:Decryption. The XPath note is a citation. Node-set replacement is not a class, and there is no document class." ;
+    rdfs:label "sec-Decrypt-Replace-Imp coverage" .
+
+xmlenc:Coverage-041-sec-Serializing-XML a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Serializing-XML" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Serializing XML before encryption is the imported canonicalization event, not a document class. The encryption remains xmlenc:Encryption." ;
+    rdfs:label "sec-Serializing-XML coverage" .
+
+xmlenc:Coverage-042-sec-Default-Namespace-Considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Default-Namespace-Considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Default-namespace inheritance during serialization is a constraint on the imported canonicalization event. It is not a second namespace class and not a document." ;
+    rdfs:label "sec-Default-Namespace-Considerations coverage" .
+
+xmlenc:Coverage-043-sec-XML-Attribute-Considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-XML-Attribute-Considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xml: attributes during serialization are a constraint on the imported canonicalization event. They are not a second attribute class." ;
+    rdfs:label "sec-XML-Attribute-Considerations coverage" .
+
+xmlenc:Coverage-044-sec-Text-Wrapping a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Text-Wrapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Text wrapping adds a dummy root so a fragment can be serialized in UTF-8 and then unwrapped. The dummy root is not a document class. The encryption remains xmlenc:Encryption." ;
+    rdfs:label "sec-Text-Wrapping coverage" .
+
+xmlenc:Coverage-045-sec-Algorithms a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Algorithms" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The algorithms overview introduces identifiers defined by other specifications. Each identifier is a citation. None is an OWL implementation of a cipher." ;
+    rdfs:label "sec-Algorithms coverage" .
+
+xmlenc:Coverage-046-sec-AlgID a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-AlgID" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Algorithm identifiers are the imported xmldsig:AlgorithmIdentifier. This ontology does not redeclare that class. Requirement levels name which citations an application supports. They are not OWL implementations of those algorithms." ;
+    rdfs:label "sec-AlgID coverage" .
+
+xmlenc:Coverage-047-sec-Table-of-Algorithms a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Table-of-Algorithms" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table names required and optional algorithm URIs, including Triple DES, AES, RSA-OAEP, ConcatKDF, and SHA-256. Each name is a citation recorded in ontology/citations.ttl. The ciphertext remains the quality xmlenc:CiphertextValue. None of the algorithms is implemented in OWL." ;
+    rdfs:label "sec-Table-of-Algorithms coverage" .
+
+xmlenc:Coverage-048-sec-Alg-Block a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-Block" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Block encryption algorithms are citations named by xmlenc:EncryptionMethodElement. The ciphertext is xmlenc:CiphertextValue. This section adds no cipher class." ;
+    rdfs:label "sec-Alg-Block coverage" .
+
+xmlenc:Coverage-049-sec-Padding a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Padding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Padding for a block cipher is part of the cited algorithm. The ciphertext is xmlenc:CiphertextValue. The padding steps are not a class." ;
+    rdfs:label "sec-Padding coverage" .
+
+xmlenc:Coverage-050-sec-tripledes-cbc a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-tripledes-cbc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Triple DES in CBC is SP 800-67, cited as xmlenc:citedTripleDes. The identifier sits on xmlenc:EncryptionMethodElement. Triple DES is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-tripledes-cbc coverage" .
+
+xmlenc:Coverage-051-sec-AES a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-AES" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "AES is FIPS 197, cited as xmlenc:citedAes. The identifier sits on xmlenc:EncryptionMethodElement. AES is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-AES coverage" .
+
+xmlenc:Coverage-052-sec-AES-GCM a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-AES-GCM" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "AES-GCM is SP 800-38D, cited as xmlenc:citedGcm. The identifier sits on xmlenc:EncryptionMethodElement. GCM is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-AES-GCM coverage" .
+
+xmlenc:Coverage-053-sec-Alg-Stream a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-Stream" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "No stream cipher is defined here. If a key-size parameter disagrees with the key, the application reports an error. That check is not an OWL cipher. The event remains xmlenc:Encryption." ;
+    rdfs:label "sec-Alg-Stream coverage" .
+
+xmlenc:Coverage-054-sec-Alg-KeyDerivation a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-KeyDerivation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Key derivation algorithms are citations named from xmlenc:DerivedKeyElement. The derived octets are not a second ciphertext class." ;
+    rdfs:label "sec-Alg-KeyDerivation coverage" .
+
+xmlenc:Coverage-055-sec-ConcatKDF a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ConcatKDF" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ConcatKDF is SP 800-56A, cited as xmlenc:citedSp80056a. SHA-256 is required and SHA-1 is only for compatibility, both as FIPS 180-3. The hash is not implemented in OWL. The derivation is not an event besides xmlenc:Encryption." ;
+    rdfs:label "sec-ConcatKDF coverage" .
+
+xmlenc:Coverage-056-sec-PBKDF2 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-PBKDF2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "PBKDF2 is PKCS #5, cited as xmlenc:citedPkcs5. It is optional. This ontology does not implement password-based derivation." ;
+    rdfs:label "sec-PBKDF2 coverage" .
+
+xmlenc:Coverage-057-sec-Alg-KeyTransport a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-KeyTransport" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Key transport algorithms are citations named by xmlenc:EncryptionMethodElement. RSA is not implemented in OWL. The transported key is not the encryption event." ;
+    rdfs:label "sec-Alg-KeyTransport coverage" .
+
+xmlenc:Coverage-058-sec-RSA-1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RSA-1_5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RSA version 1.5 is RFC 3447, cited as xmlenc:citedPkcs1. Support is limited to transporting 192-bit Triple DES keys. RSA is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-RSA-1_5 coverage" .
+
+xmlenc:Coverage-059-sec-RSA-OAEP a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RSA-OAEP" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RSA-OAEP is RFC 3447, cited as xmlenc:citedPkcs1. The mask-generation element is omitted when the default applies. RSA-OAEP is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-RSA-OAEP coverage" .
+
+xmlenc:Coverage-060-sec-Alg-KeyAgreement a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-KeyAgreement" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:AgreementMethodElement ;
+    rdfs:label "sec-Alg-KeyAgreement coverage" .
+
+xmlenc:Coverage-061-sec-DHKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DHKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Diffie-Hellman public values are parameters of xmlenc:AgreementMethodElement. The arithmetic is RFC 2631, cited as xmlenc:citedDh. It is not implemented in OWL." ;
+    rdfs:label "sec-DHKeyValue coverage" .
+
+xmlenc:Coverage-062-sec-DHKeyAgreement a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DHKeyAgreement" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Diffie-Hellman agreement is RFC 2631, cited as xmlenc:citedDh. The element is xmlenc:AgreementMethodElement. Leading-zero and parameter-size checks are not an OWL implementation of the agreement. The encryption remains the event xmlenc:Encryption." ;
+    rdfs:label "sec-DHKeyAgreement coverage" .
+
+xmlenc:Coverage-063-sec-DHKeyAgreementExplicitKDF a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DHKeyAgreementExplicitKDF" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Explicit key derivation for Diffie-Hellman uses ConcatKDF, cited from SP 800-56A. The function is not implemented in OWL. The element remains xmlenc:AgreementMethodElement." ;
+    rdfs:label "sec-DHKeyAgreementExplicitKDF coverage" .
+
+xmlenc:Coverage-064-sec-DHKeyAgreementLegacyKDF a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DHKeyAgreementLegacyKDF" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Implementations that provide Diffie-Hellman must support the legacy derivation. That function is a citation, not an OWL hash. The element remains xmlenc:AgreementMethodElement." ;
+    rdfs:label "sec-DHKeyAgreementLegacyKDF coverage" .
+
+xmlenc:Coverage-065-sec-ECCKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ECCKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Elliptic-curve public values are parameters of xmlenc:AgreementMethodElement. When curve parameters are explicit, the cofactor is included. The curve arithmetic is not implemented in OWL." ;
+    rdfs:label "sec-ECCKeyValue coverage" .
+
+xmlenc:Coverage-066-sec-ECDH-ES a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ECDH-ES" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ECDH-ES must support the P-256 curve from FIPS 186-3, cited as xmlenc:citedFips186, and must implement ConcatKDF. The agreement is not implemented in OWL. The element is xmlenc:AgreementMethodElement and the encryption is the event xmlenc:Encryption." ;
+    rdfs:label "sec-ECDH-ES coverage" .
+
+xmlenc:Coverage-067-sec-Alg-SymmetricKeyWrap a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-SymmetricKeyWrap" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Symmetric key wrap algorithms are citations. The wrapped key is not a second encryption event." ;
+    rdfs:label "sec-Alg-SymmetricKeyWrap coverage" .
+
+xmlenc:Coverage-068-sec-kw-tripledes a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-kw-tripledes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Triple-DES key wrap is RFC 3217, cited as xmlenc:citedCmsWrap. Wrapping 168-bit keys is required. The wrap is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-kw-tripledes coverage" .
+
+xmlenc:Coverage-069-sec-kw-aes a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-kw-aes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "AES key wrap is RFC 3394, cited as xmlenc:citedAesWrap. Wrapping 128-bit and 256-bit keys is required. The wrap is not implemented in OWL. The ciphertext is the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-kw-aes coverage" .
+
+xmlenc:Coverage-070-sec-Alg-MessageDigest a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-MessageDigest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Message digests are citations of FIPS 180-3. SHA-1 is required only for compatibility. The digest is not an OWL hash and not the ciphertext quality." ;
+    rdfs:label "sec-Alg-MessageDigest coverage" .
+
+xmlenc:Coverage-071-sec-SHA1 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-1 is the FIPS 180-3 digest required only for compatibility. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA1 coverage" .
+
+xmlenc:Coverage-072-sec-SHA256 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA256" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-256 is the FIPS 180-3 digest this Recommendation requires. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA256 coverage" .
+
+xmlenc:Coverage-073-sec-SHA384 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA384" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-384 is the FIPS 180-3 digest named as an identifier. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA384 coverage" .
+
+xmlenc:Coverage-074-sec-SHA512 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA512" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-512 is the FIPS 180-3 digest named as an identifier. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA512 coverage" .
+
+xmlenc:Coverage-075-sec-RIPEMD-160 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RIPEMD-160" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RIPEMD-160 is an optional digest, cited as xmlenc:citedRipemd. The hash is not implemented in OWL." ;
+    rdfs:label "sec-RIPEMD-160 coverage" .
+
+xmlenc:Coverage-076-sec-Alg-Canonicalition a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Alg-Canonicalition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonicalization algorithms serialize XML to the octets that xmlenc:Encryption encrypts. The events are the imported canonicalization classes. They are not redeclared and they are not documents." ;
+    rdfs:label "sec-Alg-Canonicalition coverage" .
+
+xmlenc:Coverage-077-sec-Inclusive-Canonicalization a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Inclusive-Canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Inclusive canonicalization names Canonical XML 1.0 of 15 March 2001 and Canonical XML 1.1 of 2 May 2008. The 2 May 2008 method is the imported inclusive event. The 1.0 method is a citation and is not that event. Neither is a document." ;
+    rdfs:label "sec-Inclusive-Canonicalization coverage" .
+
+xmlenc:Coverage-078-sec-Exclusive-Canonicalization a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Exclusive-Canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Exclusive XML Canonicalization 1.0 of 18 July 2002 is the imported exclusive event. This ontology does not restate the octet procedure and does not declare a second canonicalization class." ;
+    rdfs:label "sec-Exclusive-Canonicalization coverage" .
+
+xmlenc:Coverage-079-sec-Security a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Security" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The security overview introduces the considerations that follow. It does not add a class beside xmlenc:Encryption and xmlenc:CiphertextValue." ;
+    rdfs:label "sec-Security coverage" .
+
+xmlenc:Coverage-080-sec-chosen-ciphertext-attacks a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-chosen-ciphertext-attacks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Chosen-ciphertext attacks are guidance about xmlenc:Encryption and xmlenc:Decryption. The attack steps are not a cipher class." ;
+    rdfs:label "sec-chosen-ciphertext-attacks coverage" .
+
+xmlenc:Coverage-081-sec-edata-attacks a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-edata-attacks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Attacks on encrypted data are guidance about the quality xmlenc:CiphertextValue. They are not an OWL implementation of a cipher." ;
+    rdfs:label "sec-edata-attacks coverage" .
+
+xmlenc:Coverage-082-sec-bleichenbacher-attack a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-bleichenbacher-attack" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The attack on PKCS #1 v1.5 key transport is a citation of that risk. RSA is not implemented in OWL. The encrypted key remains xmlenc:EncryptedKeyElement." ;
+    rdfs:label "sec-bleichenbacher-attack coverage" .
+
+xmlenc:Coverage-083-sec-backwards-compatibility-attacks a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-backwards-compatibility-attacks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Backwards-compatibility attacks are guidance about algorithm identifiers that remain citations. They add no cipher class." ;
+    rdfs:label "sec-backwards-compatibility-attacks coverage" .
+
+xmlenc:Coverage-084-sec-Sign-with-Encrypt a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Sign-with-Encrypt" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Signing and encrypting together uses the imported signing event and xmlenc:Encryption. The signature classes are not redeclared. This section adds no document class." ;
+    rdfs:label "sec-Sign-with-Encrypt coverage" .
+
+xmlenc:Coverage-085-sec-InformationRevealed a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-InformationRevealed" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Information revealed by an encrypted element is guidance about xmlenc:EncryptedDataElement. It adds no second element class." ;
+    rdfs:label "sec-InformationRevealed coverage" .
+
+xmlenc:Coverage-086-sec-Nonce a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Nonce" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A nonce or initialization vector is a parameter of the cited cipher. It is not a second ciphertext quality." ;
+    rdfs:label "sec-Nonce coverage" .
+
+xmlenc:Coverage-087-sec-Denial a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Denial" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Denial of service is guidance for xmlenc:EncryptionApplication. It is not a second application class." ;
+    rdfs:label "sec-Denial coverage" .
+
+xmlenc:Coverage-088-sec-Unsafe-Content a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Unsafe-Content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unsafe content after decryption is guidance for xmlenc:Decryption. It is not a document class." ;
+    rdfs:label "sec-Unsafe-Content coverage" .
+
+xmlenc:Coverage-089-sec-Errors a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Errors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Error messages are application behavior of xmlenc:EncryptionApplication. The message text is not a class." ;
+    rdfs:label "sec-Errors coverage" .
+
+xmlenc:Coverage-090-sec-TimingAttacks a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-TimingAttacks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Timing attacks are guidance about xmlenc:Encryption and xmlenc:Decryption. They are not an OWL cipher." ;
+    rdfs:label "sec-TimingAttacks coverage" .
+
+xmlenc:Coverage-091-sec-cbcBlockEncryptionAttacks a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-cbcBlockEncryptionAttacks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "CBC vulnerabilities are guidance about the cited block ciphers. AES and Triple DES are not implemented in OWL. The ciphertext remains the quality xmlenc:CiphertextValue." ;
+    rdfs:label "sec-cbcBlockEncryptionAttacks coverage" .
+
+xmlenc:Coverage-092-sec-Conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:EncryptionApplication ;
+    rdfs:label "sec-Conformance coverage" .
+
+xmlenc:Coverage-093-sec-MediaType a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MediaType" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media type names data whose root element is encryption syntax. There is no document class. The carrier is xmlenc:EncryptedDataElement." ;
+    rdfs:label "sec-MediaType coverage" .
+
+xmlenc:Coverage-094-sec-MediaType-Introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MediaType-Introduction" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media-type introduction names application/xenc+xml. The root element is encryption syntax. There is no document class." ;
+    rdfs:label "sec-MediaType-Introduction coverage" .
+
+xmlenc:Coverage-095-sec-MediaType-Registration a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MediaType-Registration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The application/xenc+xml name is used only when the root element is from the encryption namespace. That element is xmlenc:EncryptionSyntaxElement. The registration is not a document class." ;
+    rdfs:label "sec-MediaType-Registration coverage" .
+
+xmlenc:Coverage-096-sec-Schema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Schema" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:encryptedDataElementDeclaration ;
+    rdfs:label "sec-Schema coverage" .
+
+xmlenc:Coverage-097-sec-xsdSchema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-xsdSchema" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlenc:encryptedDataElementDeclaration ;
+    rdfs:label "sec-xsdSchema coverage" .
+
+xmlenc:Coverage-098-sec-rngSchema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-rngSchema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The RELAX NG schema is an alternative spelling of the same encrypted-data element. The element declaration this ontology uses is xmlenc:encryptedDataElementDeclaration. RELAX NG is not a second declaration class." ;
+    rdfs:label "sec-rngSchema coverage" .
+
+xmlenc:Coverage-099-reserved-algorithm-identifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "reserved-algorithm-identifiers" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Reserved identifiers name algorithms with no implementation requirement. They are citations. They are not OWL implementations." ;
+    rdfs:label "reserved-algorithm-identifiers coverage" .
+
+xmlenc:Coverage-100-sec-kw-aes-with-pad a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-kw-aes-with-pad" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "AES key wrap with padding is RFC 5649, cited as xmlenc:citedAesWrapPad. The identifiers are reserved. The wrap is not implemented in OWL." ;
+    rdfs:label "sec-kw-aes-with-pad coverage" .
+
+xmlenc:Coverage-101-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The references annex points at the normative and informative lists. Each cited publication is recorded in ontology/citations.ttl. The annex adds no encryption class." ;
+    rdfs:label "references coverage" .
+
+xmlenc:Coverage-102-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative references name the editions recorded in ontology/citations.ttl. XML Signature 1.1 is imported. Algorithms stay citations. Structures is cited and not imported." ;
+    rdfs:label "normative-references coverage" .
+
+xmlenc:Coverage-103-informative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "informative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative references include the requirements note and earlier material recorded in ontology/citations.ttl. They are not a second encryption class." ;
+    rdfs:label "informative-references coverage" .

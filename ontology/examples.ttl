@@ -1,0 +1,65 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlenc#encryption> ;
+    rdfs:label "XML Encryption 1.1 examples"@en ;
+    rdfs:comment "One encrypted-data element, one ciphertext quality that is not the encryption, one encryption that applies the imported inclusive canonicalization event, and one plaintext classification that is not the element."@en .
+
+xmlenc:exampleEncryptedData a xmlenc:EncryptedDataElement ;
+    rdfs:label "example EncryptedData element"@en ;
+    xmlenc:hasCiphertext xmlenc:exampleCiphertext ;
+    xmlenc:hasPlaintextClassification xmlenc:elementPlaintext .
+
+xmlenc:exampleCiphertext a xmlenc:CiphertextValue ;
+    rdfs:label "example ciphertext value"@en ;
+    xmlenc:hasCiphertextValue "AQID"^^xsd:base64Binary ;
+    xmlenc:inheresInEncryptedData xmlenc:exampleEncryptedData .
+
+xmlenc:exampleInclusive a c14n:InclusiveCanonicalization ;
+    rdfs:label "example inclusive canonicalization"@en .
+
+xmlenc:exampleEncryption a xmlenc:Encryption ;
+    rdfs:label "example encryption"@en ;
+    xmlenc:producesCiphertext xmlenc:exampleCiphertext ;
+    xmlenc:appliesCanonicalization xmlenc:exampleInclusive .
+
+xmlenc:exampleApplication a xmlenc:EncryptionApplication ;
+    rdfs:label "example encryption application"@en ;
+    xmlenc:performs xmlenc:exampleEncryption .
+
+xmlenc:elementPlaintext a xmlenc:PlaintextClassification ;
+    rdfs:label "element plaintext classification"@en ;
+    rdfs:comment "Classifies plaintext that was an XML element. The classification is not that element and not a document."@en .
+
+xmlenc:contentPlaintext a xmlenc:PlaintextClassification ;
+    rdfs:label "content plaintext classification"@en ;
+    rdfs:comment "Classifies plaintext that was element content. The classification is not a document."@en .
+
+xmlenc:exampleKey a xmlenc:EncryptedKeyElement ;
+    rdfs:label "example EncryptedKey element"@en ;
+    xmlenc:carriedInKeyInfo xmlenc:exampleKeyInfo .
+
+xmlenc:exampleKeyInfo a xmldsig:KeyInfoElement ;
+    rdfs:label "example key information"@en ;
+    rdfs:comment "An individual of the imported signature class. That class is not redeclared."@en .
+
+xmlenc:exampleCipherReference a xmlenc:CipherReferenceElement ;
+    rdfs:label "example CipherReference element"@en ;
+    xmlenc:usesTransforms xmlenc:exampleTransforms .
+
+xmlenc:exampleTransforms a xmldsig:TransformsElement ;
+    rdfs:label "example transforms"@en ;
+    rdfs:comment "An individual of the imported signature class. That class is not redeclared."@en .
+
+xmlenc:xencNamespace a xmlenc:EncryptionNamespace ;
+    rdfs:label "xenc namespace"@en ;
+    rdfs:comment "The namespace URI http://www.w3.org/2001/04/xmlenc# used by this Recommendation."@en .
+
+xmlenc:xenc11Namespace a xmlenc:EncryptionNamespace ;
+    rdfs:label "xenc11 namespace"@en ;
+    rdfs:comment "The namespace URI http://www.w3.org/2009/xmlenc11# introduced by this Recommendation."@en .

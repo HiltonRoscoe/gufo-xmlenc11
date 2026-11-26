@@ -1,0 +1,89 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#encryption-cq> a owl:Ontology ;
+    rdfs:comment "Competency questions for the encryption module. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used on an entailment."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-element-aligns> a cq:Question ;
+    cq:id "element-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK { xmlenc:EncryptedDataElement markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-ciphertext-is-quality> a cq:Question ;
+    cq:id "ciphertext-is-quality" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+        ASK {
+          xmlenc:exampleCiphertext a gufo:Quality ;
+            xmlenc:hasCiphertextValue "AQID"^^xsd:base64Binary ;
+            xmlenc:inheresInEncryptedData xmlenc:exampleEncryptedData .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-encryption-is-event> a cq:Question ;
+    cq:id "encryption-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#>
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          xmlenc:exampleEncryption a gufo:Event ;
+            xmlenc:producesCiphertext xmlenc:exampleCiphertext ;
+            xmlenc:appliesCanonicalization xmlenc:exampleInclusive .
+          xmlenc:exampleInclusive a c14n:Canonicalization .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-ciphertext-disjoint-encryption> a cq:Question ;
+    cq:id "ciphertext-disjoint-encryption" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlenc:CiphertextValue ;
+    cq:right xmlenc:Encryption .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-ciphertext-is-not-encryption> a cq:Question ;
+    cq:id "ciphertext-is-not-encryption" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+        xmlenc:bothCiphertextAndEncryption a xmlenc:CiphertextValue , xmlenc:Encryption .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-declaration-disjoint-element> a cq:Question ;
+    cq:id "declaration-disjoint-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlenc:EncryptedDataElement ;
+    cq:right xmlenc:encryptedDataElementDeclaration .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-element-disjoint-document> a cq:Question ;
+    cq:id "element-disjoint-document" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlenc:EncryptedDataElement ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#cq-classifier-disjoint-element> a cq:Question ;
+    cq:id "classifier-disjoint-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlenc:PlaintextClassification ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/xml#Element> .
