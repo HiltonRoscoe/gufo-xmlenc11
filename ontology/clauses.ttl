@@ -1,0 +1,729 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#clauses> a owl:Ontology ;
+    dc:title "XML Encryption 1.1 clause manifest"@en ;
+    rdfs:comment "Leaf clauses of the pinned 11 April 2013 HTML. Section ids are the extractor ids. Every extracted section is a leaf so a requirement on a parent heading is checked. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlenc:Clause-001-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" ;
+    rdfs:label "title" .
+
+xmlenc:Clause-002-w3c-recommendation-11-april-2013 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "w3c-recommendation-11-april-2013" .
+
+xmlenc:Clause-003-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "abstract" .
+
+xmlenc:Clause-004-sotd a cov:Clause ;
+    cov:clauseNumber "sotd" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sotd" .
+
+xmlenc:Clause-005-toc a cov:Clause ;
+    cov:clauseNumber "toc" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "toc" .
+
+xmlenc:Clause-006-sec-Introduction a cov:Clause ;
+    cov:clauseNumber "sec-Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Introduction" .
+
+xmlenc:Clause-007-sec-Editorial a cov:Clause ;
+    cov:clauseNumber "sec-Editorial" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-006-sec-Introduction ;
+    rdfs:label "sec-Editorial" .
+
+xmlenc:Clause-008-sec-Design a cov:Clause ;
+    cov:clauseNumber "sec-Design" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-006-sec-Introduction ;
+    rdfs:label "sec-Design" .
+
+xmlenc:Clause-009-sec-Versions a cov:Clause ;
+    cov:clauseNumber "sec-Versions" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-006-sec-Introduction ;
+    rdfs:label "sec-Versions" .
+
+xmlenc:Clause-010-sec-Acknowledgements a cov:Clause ;
+    cov:clauseNumber "sec-Acknowledgements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-006-sec-Introduction ;
+    rdfs:label "sec-Acknowledgements" .
+
+xmlenc:Clause-011-sec-Overview a cov:Clause ;
+    cov:clauseNumber "sec-Overview" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Overview" .
+
+xmlenc:Clause-012-sec-eg-Granularity a cov:Clause ;
+    cov:clauseNumber "sec-eg-Granularity" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-011-sec-Overview ;
+    rdfs:label "sec-eg-Granularity" .
+
+xmlenc:Clause-013-sec-eg-Element a cov:Clause ;
+    cov:clauseNumber "sec-eg-Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-012-sec-eg-Granularity ;
+    rdfs:label "sec-eg-Element" .
+
+xmlenc:Clause-014-sec-eg-Element-Content a cov:Clause ;
+    cov:clauseNumber "sec-eg-Element-Content" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-012-sec-eg-Granularity ;
+    rdfs:label "sec-eg-Element-Content" .
+
+xmlenc:Clause-015-sec-eg-Element-Content-Character a cov:Clause ;
+    cov:clauseNumber "sec-eg-Element-Content-Character" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-012-sec-eg-Granularity ;
+    rdfs:label "sec-eg-Element-Content-Character" .
+
+xmlenc:Clause-016-sec-eg-Arbitrary-Data a cov:Clause ;
+    cov:clauseNumber "sec-eg-Arbitrary-Data" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-012-sec-eg-Granularity ;
+    rdfs:label "sec-eg-Arbitrary-Data" .
+
+xmlenc:Clause-017-sec-eg-Super-Encryption a cov:Clause ;
+    cov:clauseNumber "sec-eg-Super-Encryption" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-012-sec-eg-Granularity ;
+    rdfs:label "sec-eg-Super-Encryption" .
+
+xmlenc:Clause-018-sec-Usage a cov:Clause ;
+    cov:clauseNumber "sec-Usage" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-011-sec-Overview ;
+    rdfs:label "sec-Usage" .
+
+xmlenc:Clause-019-sec-eg-Symmetric-Key a cov:Clause ;
+    cov:clauseNumber "sec-eg-Symmetric-Key" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-018-sec-Usage ;
+    rdfs:label "sec-eg-Symmetric-Key" .
+
+xmlenc:Clause-020-sec-eg-EncryptedKey a cov:Clause ;
+    cov:clauseNumber "sec-eg-EncryptedKey" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-018-sec-Usage ;
+    rdfs:label "sec-eg-EncryptedKey" .
+
+xmlenc:Clause-021-sec-Encryption-Syntax a cov:Clause ;
+    cov:clauseNumber "sec-Encryption-Syntax" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Encryption-Syntax" .
+
+xmlenc:Clause-022-sec-EncryptedType a cov:Clause ;
+    cov:clauseNumber "sec-EncryptedType" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-EncryptedType" .
+
+xmlenc:Clause-023-sec-EncryptionMethod a cov:Clause ;
+    cov:clauseNumber "sec-EncryptionMethod" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-EncryptionMethod" .
+
+xmlenc:Clause-024-sec-CipherData a cov:Clause ;
+    cov:clauseNumber "sec-CipherData" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-CipherData" .
+
+xmlenc:Clause-025-sec-CipherReference a cov:Clause ;
+    cov:clauseNumber "sec-CipherReference" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-024-sec-CipherData ;
+    rdfs:label "sec-CipherReference" .
+
+xmlenc:Clause-026-sec-EncryptedData a cov:Clause ;
+    cov:clauseNumber "sec-EncryptedData" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-EncryptedData" .
+
+xmlenc:Clause-027-sec-Extensions-to-KeyInfo a cov:Clause ;
+    cov:clauseNumber "sec-Extensions-to-KeyInfo" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-Extensions-to-KeyInfo" .
+
+xmlenc:Clause-028-sec-EncryptedKey a cov:Clause ;
+    cov:clauseNumber "sec-EncryptedKey" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-027-sec-Extensions-to-KeyInfo ;
+    rdfs:label "sec-EncryptedKey" .
+
+xmlenc:Clause-029-sec-DerivedKey a cov:Clause ;
+    cov:clauseNumber "sec-DerivedKey" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-027-sec-Extensions-to-KeyInfo ;
+    rdfs:label "sec-DerivedKey" .
+
+xmlenc:Clause-030-sec-ds-RetrievalMethod a cov:Clause ;
+    cov:clauseNumber "sec-ds-RetrievalMethod" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-027-sec-Extensions-to-KeyInfo ;
+    rdfs:label "sec-ds-RetrievalMethod" .
+
+xmlenc:Clause-031-sec-ReferenceList a cov:Clause ;
+    cov:clauseNumber "sec-ReferenceList" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-ReferenceList" .
+
+xmlenc:Clause-032-sec-EncryptionProperties a cov:Clause ;
+    cov:clauseNumber "sec-EncryptionProperties" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-021-sec-Encryption-Syntax ;
+    rdfs:label "sec-EncryptionProperties" .
+
+xmlenc:Clause-033-sec-Processing a cov:Clause ;
+    cov:clauseNumber "sec-Processing" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Processing" .
+
+xmlenc:Clause-034-sec-Intended-Processing a cov:Clause ;
+    cov:clauseNumber "sec-Intended-Processing" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-033-sec-Processing ;
+    rdfs:label "sec-Intended-Processing" .
+
+xmlenc:Clause-035-sec-Type-Parameters a cov:Clause ;
+    cov:clauseNumber "sec-Type-Parameters" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-033-sec-Processing ;
+    rdfs:label "sec-Type-Parameters" .
+
+xmlenc:Clause-036-sec-Processing-Encryption a cov:Clause ;
+    cov:clauseNumber "sec-Processing-Encryption" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-033-sec-Processing ;
+    rdfs:label "sec-Processing-Encryption" .
+
+xmlenc:Clause-037-sec-Processing-Decryption a cov:Clause ;
+    cov:clauseNumber "sec-Processing-Decryption" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-033-sec-Processing ;
+    rdfs:label "sec-Processing-Decryption" .
+
+xmlenc:Clause-038-sec-Processing-XML a cov:Clause ;
+    cov:clauseNumber "sec-Processing-XML" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-033-sec-Processing ;
+    rdfs:label "sec-Processing-XML" .
+
+xmlenc:Clause-039-sec-Decrypt-Imp a cov:Clause ;
+    cov:clauseNumber "sec-Decrypt-Imp" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-038-sec-Processing-XML ;
+    rdfs:label "sec-Decrypt-Imp" .
+
+xmlenc:Clause-040-sec-Decrypt-Replace-Imp a cov:Clause ;
+    cov:clauseNumber "sec-Decrypt-Replace-Imp" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-038-sec-Processing-XML ;
+    rdfs:label "sec-Decrypt-Replace-Imp" .
+
+xmlenc:Clause-041-sec-Serializing-XML a cov:Clause ;
+    cov:clauseNumber "sec-Serializing-XML" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-038-sec-Processing-XML ;
+    rdfs:label "sec-Serializing-XML" .
+
+xmlenc:Clause-042-sec-Default-Namespace-Considerations a cov:Clause ;
+    cov:clauseNumber "sec-Default-Namespace-Considerations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-041-sec-Serializing-XML ;
+    rdfs:label "sec-Default-Namespace-Considerations" .
+
+xmlenc:Clause-043-sec-XML-Attribute-Considerations a cov:Clause ;
+    cov:clauseNumber "sec-XML-Attribute-Considerations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-041-sec-Serializing-XML ;
+    rdfs:label "sec-XML-Attribute-Considerations" .
+
+xmlenc:Clause-044-sec-Text-Wrapping a cov:Clause ;
+    cov:clauseNumber "sec-Text-Wrapping" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-038-sec-Processing-XML ;
+    rdfs:label "sec-Text-Wrapping" .
+
+xmlenc:Clause-045-sec-Algorithms a cov:Clause ;
+    cov:clauseNumber "sec-Algorithms" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Algorithms" .
+
+xmlenc:Clause-046-sec-AlgID a cov:Clause ;
+    cov:clauseNumber "sec-AlgID" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-AlgID" .
+
+xmlenc:Clause-047-sec-Table-of-Algorithms a cov:Clause ;
+    cov:clauseNumber "sec-Table-of-Algorithms" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-046-sec-AlgID ;
+    rdfs:label "sec-Table-of-Algorithms" .
+
+xmlenc:Clause-048-sec-Alg-Block a cov:Clause ;
+    cov:clauseNumber "sec-Alg-Block" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-Block" .
+
+xmlenc:Clause-049-sec-Padding a cov:Clause ;
+    cov:clauseNumber "sec-Padding" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-048-sec-Alg-Block ;
+    rdfs:label "sec-Padding" .
+
+xmlenc:Clause-050-sec-tripledes-cbc a cov:Clause ;
+    cov:clauseNumber "sec-tripledes-cbc" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-048-sec-Alg-Block ;
+    rdfs:label "sec-tripledes-cbc" .
+
+xmlenc:Clause-051-sec-AES a cov:Clause ;
+    cov:clauseNumber "sec-AES" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-048-sec-Alg-Block ;
+    rdfs:label "sec-AES" .
+
+xmlenc:Clause-052-sec-AES-GCM a cov:Clause ;
+    cov:clauseNumber "sec-AES-GCM" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-048-sec-Alg-Block ;
+    rdfs:label "sec-AES-GCM" .
+
+xmlenc:Clause-053-sec-Alg-Stream a cov:Clause ;
+    cov:clauseNumber "sec-Alg-Stream" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-Stream" .
+
+xmlenc:Clause-054-sec-Alg-KeyDerivation a cov:Clause ;
+    cov:clauseNumber "sec-Alg-KeyDerivation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-KeyDerivation" .
+
+xmlenc:Clause-055-sec-ConcatKDF a cov:Clause ;
+    cov:clauseNumber "sec-ConcatKDF" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-054-sec-Alg-KeyDerivation ;
+    rdfs:label "sec-ConcatKDF" .
+
+xmlenc:Clause-056-sec-PBKDF2 a cov:Clause ;
+    cov:clauseNumber "sec-PBKDF2" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-054-sec-Alg-KeyDerivation ;
+    rdfs:label "sec-PBKDF2" .
+
+xmlenc:Clause-057-sec-Alg-KeyTransport a cov:Clause ;
+    cov:clauseNumber "sec-Alg-KeyTransport" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-KeyTransport" .
+
+xmlenc:Clause-058-sec-RSA-1_5 a cov:Clause ;
+    cov:clauseNumber "sec-RSA-1_5" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-057-sec-Alg-KeyTransport ;
+    rdfs:label "sec-RSA-1_5" .
+
+xmlenc:Clause-059-sec-RSA-OAEP a cov:Clause ;
+    cov:clauseNumber "sec-RSA-OAEP" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-057-sec-Alg-KeyTransport ;
+    rdfs:label "sec-RSA-OAEP" .
+
+xmlenc:Clause-060-sec-Alg-KeyAgreement a cov:Clause ;
+    cov:clauseNumber "sec-Alg-KeyAgreement" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-KeyAgreement" .
+
+xmlenc:Clause-061-sec-DHKeyValue a cov:Clause ;
+    cov:clauseNumber "sec-DHKeyValue" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-060-sec-Alg-KeyAgreement ;
+    rdfs:label "sec-DHKeyValue" .
+
+xmlenc:Clause-062-sec-DHKeyAgreement a cov:Clause ;
+    cov:clauseNumber "sec-DHKeyAgreement" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-060-sec-Alg-KeyAgreement ;
+    rdfs:label "sec-DHKeyAgreement" .
+
+xmlenc:Clause-063-sec-DHKeyAgreementExplicitKDF a cov:Clause ;
+    cov:clauseNumber "sec-DHKeyAgreementExplicitKDF" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-062-sec-DHKeyAgreement ;
+    rdfs:label "sec-DHKeyAgreementExplicitKDF" .
+
+xmlenc:Clause-064-sec-DHKeyAgreementLegacyKDF a cov:Clause ;
+    cov:clauseNumber "sec-DHKeyAgreementLegacyKDF" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-062-sec-DHKeyAgreement ;
+    rdfs:label "sec-DHKeyAgreementLegacyKDF" .
+
+xmlenc:Clause-065-sec-ECCKeyValue a cov:Clause ;
+    cov:clauseNumber "sec-ECCKeyValue" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-060-sec-Alg-KeyAgreement ;
+    rdfs:label "sec-ECCKeyValue" .
+
+xmlenc:Clause-066-sec-ECDH-ES a cov:Clause ;
+    cov:clauseNumber "sec-ECDH-ES" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-060-sec-Alg-KeyAgreement ;
+    rdfs:label "sec-ECDH-ES" .
+
+xmlenc:Clause-067-sec-Alg-SymmetricKeyWrap a cov:Clause ;
+    cov:clauseNumber "sec-Alg-SymmetricKeyWrap" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-SymmetricKeyWrap" .
+
+xmlenc:Clause-068-sec-kw-tripledes a cov:Clause ;
+    cov:clauseNumber "sec-kw-tripledes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-067-sec-Alg-SymmetricKeyWrap ;
+    rdfs:label "sec-kw-tripledes" .
+
+xmlenc:Clause-069-sec-kw-aes a cov:Clause ;
+    cov:clauseNumber "sec-kw-aes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-067-sec-Alg-SymmetricKeyWrap ;
+    rdfs:label "sec-kw-aes" .
+
+xmlenc:Clause-070-sec-Alg-MessageDigest a cov:Clause ;
+    cov:clauseNumber "sec-Alg-MessageDigest" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-MessageDigest" .
+
+xmlenc:Clause-071-sec-SHA1 a cov:Clause ;
+    cov:clauseNumber "sec-SHA1" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-070-sec-Alg-MessageDigest ;
+    rdfs:label "sec-SHA1" .
+
+xmlenc:Clause-072-sec-SHA256 a cov:Clause ;
+    cov:clauseNumber "sec-SHA256" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-070-sec-Alg-MessageDigest ;
+    rdfs:label "sec-SHA256" .
+
+xmlenc:Clause-073-sec-SHA384 a cov:Clause ;
+    cov:clauseNumber "sec-SHA384" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-070-sec-Alg-MessageDigest ;
+    rdfs:label "sec-SHA384" .
+
+xmlenc:Clause-074-sec-SHA512 a cov:Clause ;
+    cov:clauseNumber "sec-SHA512" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-070-sec-Alg-MessageDigest ;
+    rdfs:label "sec-SHA512" .
+
+xmlenc:Clause-075-sec-RIPEMD-160 a cov:Clause ;
+    cov:clauseNumber "sec-RIPEMD-160" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-070-sec-Alg-MessageDigest ;
+    rdfs:label "sec-RIPEMD-160" .
+
+xmlenc:Clause-076-sec-Alg-Canonicalition a cov:Clause ;
+    cov:clauseNumber "sec-Alg-Canonicalition" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-045-sec-Algorithms ;
+    rdfs:label "sec-Alg-Canonicalition" .
+
+xmlenc:Clause-077-sec-Inclusive-Canonicalization a cov:Clause ;
+    cov:clauseNumber "sec-Inclusive-Canonicalization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-076-sec-Alg-Canonicalition ;
+    rdfs:label "sec-Inclusive-Canonicalization" .
+
+xmlenc:Clause-078-sec-Exclusive-Canonicalization a cov:Clause ;
+    cov:clauseNumber "sec-Exclusive-Canonicalization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-076-sec-Alg-Canonicalition ;
+    rdfs:label "sec-Exclusive-Canonicalization" .
+
+xmlenc:Clause-079-sec-Security a cov:Clause ;
+    cov:clauseNumber "sec-Security" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Security" .
+
+xmlenc:Clause-080-sec-chosen-ciphertext-attacks a cov:Clause ;
+    cov:clauseNumber "sec-chosen-ciphertext-attacks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-chosen-ciphertext-attacks" .
+
+xmlenc:Clause-081-sec-edata-attacks a cov:Clause ;
+    cov:clauseNumber "sec-edata-attacks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-080-sec-chosen-ciphertext-attacks ;
+    rdfs:label "sec-edata-attacks" .
+
+xmlenc:Clause-082-sec-bleichenbacher-attack a cov:Clause ;
+    cov:clauseNumber "sec-bleichenbacher-attack" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-080-sec-chosen-ciphertext-attacks ;
+    rdfs:label "sec-bleichenbacher-attack" .
+
+xmlenc:Clause-083-sec-backwards-compatibility-attacks a cov:Clause ;
+    cov:clauseNumber "sec-backwards-compatibility-attacks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-080-sec-chosen-ciphertext-attacks ;
+    rdfs:label "sec-backwards-compatibility-attacks" .
+
+xmlenc:Clause-084-sec-Sign-with-Encrypt a cov:Clause ;
+    cov:clauseNumber "sec-Sign-with-Encrypt" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-Sign-with-Encrypt" .
+
+xmlenc:Clause-085-sec-InformationRevealed a cov:Clause ;
+    cov:clauseNumber "sec-InformationRevealed" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-InformationRevealed" .
+
+xmlenc:Clause-086-sec-Nonce a cov:Clause ;
+    cov:clauseNumber "sec-Nonce" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-Nonce" .
+
+xmlenc:Clause-087-sec-Denial a cov:Clause ;
+    cov:clauseNumber "sec-Denial" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-Denial" .
+
+xmlenc:Clause-088-sec-Unsafe-Content a cov:Clause ;
+    cov:clauseNumber "sec-Unsafe-Content" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-Unsafe-Content" .
+
+xmlenc:Clause-089-sec-Errors a cov:Clause ;
+    cov:clauseNumber "sec-Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-Errors" .
+
+xmlenc:Clause-090-sec-TimingAttacks a cov:Clause ;
+    cov:clauseNumber "sec-TimingAttacks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-TimingAttacks" .
+
+xmlenc:Clause-091-sec-cbcBlockEncryptionAttacks a cov:Clause ;
+    cov:clauseNumber "sec-cbcBlockEncryptionAttacks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-079-sec-Security ;
+    rdfs:label "sec-cbcBlockEncryptionAttacks" .
+
+xmlenc:Clause-092-sec-Conformance a cov:Clause ;
+    cov:clauseNumber "sec-Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Conformance" .
+
+xmlenc:Clause-093-sec-MediaType a cov:Clause ;
+    cov:clauseNumber "sec-MediaType" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-MediaType" .
+
+xmlenc:Clause-094-sec-MediaType-Introduction a cov:Clause ;
+    cov:clauseNumber "sec-MediaType-Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-093-sec-MediaType ;
+    rdfs:label "sec-MediaType-Introduction" .
+
+xmlenc:Clause-095-sec-MediaType-Registration a cov:Clause ;
+    cov:clauseNumber "sec-MediaType-Registration" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-093-sec-MediaType ;
+    rdfs:label "sec-MediaType-Registration" .
+
+xmlenc:Clause-096-sec-Schema a cov:Clause ;
+    cov:clauseNumber "sec-Schema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "sec-Schema" .
+
+xmlenc:Clause-097-sec-xsdSchema a cov:Clause ;
+    cov:clauseNumber "sec-xsdSchema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-096-sec-Schema ;
+    rdfs:label "sec-xsdSchema" .
+
+xmlenc:Clause-098-sec-rngSchema a cov:Clause ;
+    cov:clauseNumber "sec-rngSchema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-096-sec-Schema ;
+    rdfs:label "sec-rngSchema" .
+
+xmlenc:Clause-099-reserved-algorithm-identifiers a cov:Clause ;
+    cov:clauseNumber "reserved-algorithm-identifiers" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "reserved-algorithm-identifiers" .
+
+xmlenc:Clause-100-sec-kw-aes-with-pad a cov:Clause ;
+    cov:clauseNumber "sec-kw-aes-with-pad" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-099-reserved-algorithm-identifiers ;
+    rdfs:label "sec-kw-aes-with-pad" .
+
+xmlenc:Clause-101-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-001-title ;
+    rdfs:label "references" .
+
+xmlenc:Clause-102-normative-references a cov:Clause ;
+    cov:clauseNumber "normative-references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-101-references ;
+    rdfs:label "normative-references" .
+
+xmlenc:Clause-103-informative-references a cov:Clause ;
+    cov:clauseNumber "informative-references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlenc:Clause-101-references ;
+    rdfs:label "informative-references" .

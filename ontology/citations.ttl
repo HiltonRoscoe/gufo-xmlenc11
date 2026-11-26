@@ -1,0 +1,208 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that imports the citation vocabulary.
+# The reasoned spine and the encryption module do not.
+# The three citation properties are not redeclared.
+# modeledBy is not an import.
+# This module imports neither XML Signature, nor XML, nor canonicalization,
+# nor a structures module.
+# An edition string that differs from the modeled edition is not an import.
+# This ontology uses no structures class. It does not load the components
+# file and does not union that file with the validation file.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Encryption 1.1 citation records"@en ;
+    rdfs:comment """
+        Citation records for publications named by XML Encryption Syntax and
+        Processing Version 1.1, 11 April 2013, and for the other family members.
+        Cipher algorithms are citations of other specifications. They are not implemented here.
+        The decryption transform of 10 December 2002 is recorded. No class is taken from it.
+    """@en .
+
+xmlenc:citedXmldsig a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Signature Syntax and Processing Version 1.1, 11 April 2013" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmldsig#> ;
+    rdfs:label "XML Signature 1.1"@en ;
+    rdfs:comment "The normative reference is XML Signature Syntax and Processing Version 1.1, 11 April 2013. gUFO-XML Signature models that edition at 657750ebe802879ee703da6aae7b1589ebc253cb. The spine imports that ontology. This record is not a second signature class. Signature classes are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#>
+    cit:modeledEdition "XML Signature Syntax and Processing Version 1.1, 11 April 2013" ;
+    rdfs:label "gUFO-XML Signature"@en ;
+    rdfs:comment "The ontology document that models XML Signature 1.1, 11 April 2013."@en .
+
+xmlenc:citedXml10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    rdfs:comment "The normative reference is Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008. gUFO-XML models that edition. The encrypted-data element aligns with the XML element. It is not a subclass of an XML document. This record is not a second element class and not a document class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#>
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    rdfs:label "gUFO-XML"@en ;
+    rdfs:comment "The ontology document that models XML 1.0 Fifth Edition, 26 November 2008."@en .
+
+xmlenc:citedC14n11 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Canonical XML Version 1.1, 2 May 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
+    rdfs:label "Canonical XML 1.1"@en ;
+    rdfs:comment "Section 5.9.1 names Canonical XML 1.1 of 2 May 2008. The event is the imported inclusive canonicalization. It is not redeclared and it is not a document."@en .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#canonicalization>
+    cit:modeledEdition "Canonical XML Version 1.1, 2 May 2008" ;
+    rdfs:label "gUFO canonicalization module"@en ;
+    rdfs:comment "The ontology document that models Canonical XML 1.1, 2 May 2008, as an event. Exclusive XML Canonicalization is a class in the same document. The modeled edition is the inclusive recommendation, so the exclusive edition is not a second value on this IRI."@en .
+
+xmlenc:citedExclusiveC14n a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Exclusive XML Canonicalization Version 1.0, 18 July 2002" ;
+    rdfs:label "Exclusive XML Canonicalization 1.0"@en ;
+    rdfs:comment "Section 5.9.2 names Exclusive XML Canonicalization 1.0 of 18 July 2002. The event is the imported exclusive canonicalization. This record has no modeledBy: that module's one modeled edition is Canonical XML 1.1, 2 May 2008. The exclusive method is not redeclared and is not a document."@en .
+
+xmlenc:citedC14n10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Canonical XML Version 1.0, 15 March 2001" ;
+    rdfs:label "Canonical XML 1.0"@en ;
+    rdfs:comment "Section 5.9.1 also names Canonical XML 1.0 of 15 March 2001. The canonicalization ontology does not model that date. The identifier stays a citation. It is not the inclusive event of 2 May 2008 and not a document."@en .
+
+xmlenc:citedXsdStructures a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:label "XML Schema Part 1 Second Edition"@en ;
+    rdfs:comment "The Recommendation cites XML Schema Part 1: Structures Second Edition, 28 October 2004. gUFO-XSD Structures models the 5 April 2012 edition. This ontology uses no structures class. It does not import that ontology. It does not import the components document at 8382c64c0db3ab3e34429a59ae107d6497d73014, and it does not import 77beeda9d0cd3df1c685ccb9f5488ac4672c5889 for that module. It does not load the components file and does not union it with the validation file. The validation-run class is not declared. The encrypted-data element declaration is a type in the encryption namespace."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#>
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" ;
+    rdfs:label "gUFO-XSD Structures"@en ;
+    rdfs:comment "The ontology document that models XSD 1.1 Part 1: Structures, 5 April 2012. Not imported. This ontology uses no structures class."@en .
+
+xmlenc:citedXsdDatatypes a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:label "XML Schema Part 2 Second Edition"@en ;
+    rdfs:comment "The Recommendation cites XML Schema Part 2: Datatypes Second Edition, 28 October 2004. gUFO-XSD Datatypes models the 5 April 2012 edition. This ontology does not import that IRI. The ciphertext literal stays on the quality. No datatype class is redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#>
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" ;
+    rdfs:label "gUFO-XSD Datatypes"@en ;
+    rdfs:comment "The ontology document that models XSD 1.1 Part 2: Datatypes, 5 April 2012. Not imported by this ontology."@en .
+
+xmlenc:citedNamespaces a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML 1.0 Third Edition"@en ;
+    rdfs:comment "Compliance with Namespaces in XML 1.0 (Third Edition), 8 December 2009, is required of an implementation. This ontology does not declare an expanded-name class, so it does not import that ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#>
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    rdfs:label "gUFO-XMLNS"@en ;
+    rdfs:comment "The ontology document that models Namespaces in XML 1.0 Third Edition, 8 December 2009. Cited, not imported."@en .
+
+xmlenc:citedCore1Wd a markup:ReferencedPublication ;
+    cit:citedEdition "XML Encryption Syntax and Processing Version 1.1, Working Draft 5 January 2012" ;
+    rdfs:label "XML Encryption 1.1 Working Draft"@en ;
+    rdfs:comment "The 5 January 2012 Working Draft is an earlier draft of this specification. The modeled document is the 11 April 2013 Recommendation. The draft is not a second encryption class."@en .
+
+xmlenc:citedCore1Cr a markup:ReferencedPublication ;
+    cit:citedEdition "XML Encryption Syntax and Processing Version 1.1, Candidate Recommendation 3 March 2011" ;
+    rdfs:label "XML Encryption 1.1 Candidate Recommendation"@en ;
+    rdfs:comment "The 3 March 2011 Candidate Recommendation is an earlier draft of this specification. The modeled document is the 11 April 2013 Recommendation. The draft is not a second encryption class."@en .
+
+xmlenc:citedDecryptTransform a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Decryption Transform for XML Signature, 10 December 2002" ;
+    rdfs:label "Decryption Transform for XML Signature"@en ;
+    rdfs:comment "The Decryption Transform for XML Signature, 10 December 2002, is a family member. It is recorded. This ontology asserts no class from that recommendation. Decryption in this ontology is the event xmlenc:Decryption."@en .
+
+xmlenc:citedAes a markup:ReferencedPublication ;
+    cit:citedEdition "NIST FIPS 197: Advanced Encryption Standard (AES), November 2001" ;
+    rdfs:label "AES, FIPS 197"@en ;
+    rdfs:comment "AES is FIPS 197. The ciphertext is the quality xmlenc:CiphertextValue. This ontology does not implement AES."@en .
+
+xmlenc:citedAesWrap a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3394: Advanced Encryption Standard (AES) Key Wrap Algorithm, September 2002" ;
+    rdfs:label "AES Key Wrap, RFC 3394"@en ;
+    rdfs:comment "AES key wrap is RFC 3394. This ontology does not implement key wrap."@en .
+
+xmlenc:citedAesWrapPad a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 5649: Advanced Encryption Standard (AES) Key Wrap with Padding Algorithm, August 2009" ;
+    rdfs:label "AES Key Wrap with Padding, RFC 5649"@en ;
+    rdfs:comment "AES key wrap with padding is RFC 5649. The identifier is reserved. This ontology does not implement it."@en .
+
+xmlenc:citedTripleDes a markup:ReferencedPublication ;
+    cit:citedEdition "NIST SP 800-67 Revision 1: Recommendation for the Triple Data Encryption Algorithm (TDEA) Block Cipher, January 2012" ;
+    rdfs:label "Triple DES, SP 800-67"@en ;
+    rdfs:comment "Triple DES is SP 800-67. The ciphertext is the quality xmlenc:CiphertextValue. This ontology does not implement Triple DES."@en .
+
+xmlenc:citedCmsWrap a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3217: Triple-DES and RC2 Key Wrapping, December 2001" ;
+    rdfs:label "CMS key wrap, RFC 3217"@en ;
+    rdfs:comment "Triple-DES key wrap is RFC 3217. This ontology does not implement key wrap."@en .
+
+xmlenc:citedPkcs1 a markup:ReferencedPublication ;
+    cit:citedEdition "PKCS #1: RSA Cryptography Specifications Version 2.1, RFC 3447, February 2003" ;
+    rdfs:label "PKCS #1, RFC 3447"@en ;
+    rdfs:comment "RSA version 1.5 and RSA-OAEP are RFC 3447. The ciphertext is a quality. This ontology does not implement RSA."@en .
+
+xmlenc:citedFips180 a markup:ReferencedPublication ;
+    cit:citedEdition "FIPS PUB 180-3, Secure Hash Standard, October 2008" ;
+    rdfs:label "FIPS 180-3"@en ;
+    rdfs:comment "SHA-1 and SHA-256 are FIPS 180-3. The digest is not an OWL hash. This ontology does not implement SHA."@en .
+
+xmlenc:citedHmac a markup:ReferencedPublication ;
+    cit:citedEdition "HMAC: Keyed-Hashing for Message Authentication, RFC 2104, February 1997" ;
+    rdfs:label "HMAC, RFC 2104"@en ;
+    rdfs:comment "HMAC is RFC 2104. This ontology does not implement HMAC."@en .
+
+xmlenc:citedDh a markup:ReferencedPublication ;
+    cit:citedEdition "Diffie-Hellman Key Agreement Method, RFC 2631, 1999" ;
+    rdfs:label "Diffie-Hellman, RFC 2631"@en ;
+    rdfs:comment "Diffie-Hellman key agreement is RFC 2631. The agreement element is xmlenc:AgreementMethodElement. This ontology does not implement Diffie-Hellman."@en .
+
+xmlenc:citedPkcs5 a markup:ReferencedPublication ;
+    cit:citedEdition "PKCS #5 v2.0: Password-Based Cryptography Standard, RFC 2898, September 2000" ;
+    rdfs:label "PKCS #5, RFC 2898"@en ;
+    rdfs:comment "PBKDF2 is RFC 2898. This ontology does not implement password-based key derivation."@en .
+
+xmlenc:citedSp80056a a markup:ReferencedPublication ;
+    cit:citedEdition "NIST SP 800-56A: Recommendation for Pair-Wise Key Establishment Schemes Using Discrete Logarithm Cryptography, March 2007" ;
+    rdfs:label "SP 800-56A"@en ;
+    rdfs:comment "ConcatKDF for agreement follows SP 800-56A. This ontology does not implement the derivation function."@en .
+
+xmlenc:citedGcm a markup:ReferencedPublication ;
+    cit:citedEdition "NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC, November 2007" ;
+    rdfs:label "GCM, SP 800-38D"@en ;
+    rdfs:comment "AES-GCM is SP 800-38D. The ciphertext is the quality xmlenc:CiphertextValue. This ontology does not implement GCM."@en .
+
+xmlenc:citedFips186 a markup:ReferencedPublication ;
+    cit:citedEdition "FIPS PUB 186-3, Digital Signature Standard, June 2009" ;
+    rdfs:label "FIPS 186-3"@en ;
+    rdfs:comment "The P-256 curve used for ECDH-ES is the curve named in FIPS 186-3. This ontology does not implement elliptic-curve agreement."@en .
+
+xmlenc:citedRipemd a markup:ReferencedPublication ;
+    cit:citedEdition "RIPEMD-160, CryptoBytes Volume 3 Number 2, 1997" ;
+    rdfs:label "RIPEMD-160"@en ;
+    rdfs:comment "RIPEMD-160 is an optional digest identifier. This ontology does not implement the hash."@en .
+
+xmlenc:citedXPath10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Path Language (XPath) 1.0, 16 November 1999" ;
+    rdfs:label "XPath 1.0"@en ;
+    rdfs:comment "The non-normative decrypt-and-replace note cites XPath 1.0 of 16 November 1999. This ontology does not import an XPath ontology and does not implement node-set replacement."@en .
+
+xmlenc:citedRfc3986 a markup:ReferencedPublication ;
+    cit:citedEdition "Uniform Resource Identifier (URI): Generic Syntax, RFC 3986, January 2005" ;
+    rdfs:label "RFC 3986"@en ;
+    rdfs:comment "CipherReference uses a URI. This ontology does not implement URI resolution and does not declare a second URI class."@en .
+
+xmlenc:citedExi a markup:ReferencedPublication ;
+    cit:citedEdition "Efficient XML Interchange (EXI) Format 1.0, Candidate Recommendation 8 December 2009" ;
+    rdfs:label "EXI 1.0 Candidate Recommendation"@en ;
+    rdfs:comment "The EXI type value cites the Candidate Recommendation of 8 December 2009. It is optional. This ontology asserts no class from that draft and does not declare a document class for an EXI stream."@en .
+
+xmlenc:citedRequirements a markup:ReferencedPublication ;
+    cit:citedEdition "XML Encryption Requirements, W3C Note 4 March 2002" ;
+    rdfs:label "XML Encryption Requirements"@en ;
+    rdfs:comment "The requirements note of 4 March 2002 is informative. It is not a second encryption class."@en .

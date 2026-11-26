@@ -1,0 +1,28 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith.
+# It does not declare that property.
+#
+# The encrypted-data element aligns with the XML element.
+# It is not a subclass of that element and not a subclass of an XML document.
+# There is no document class in this namespace.
+#
+# This owner axiom is false of the encrypted-data element as a document:
+# a document has exactly one document element and exactly one document type.
+# The carrier may replace an element, element content, or octets that are
+# not one document. Related, different identity, with the XML element.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlenc#encryption> ;
+    dc:title "gUFO-XML Encryption 1.1 alignment"@en ;
+    rdfs:comment """markup:alignsWith only. The encrypted-data element aligns with the XML element. It is not a subclass of an XML document. There is no document class in this namespace."""@en .
+
+xml1:Element a owl:NamedIndividual .
+
+xmlenc:EncryptedDataElement a owl:NamedIndividual ;
+    markup:alignsWith xml1:Element .

@@ -1,0 +1,327 @@
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+#
+# XML Signature 1.1, 11 April 2013, is imported from the spine at
+# 657750ebe802879ee703da6aae7b1589ebc253cb. This module uses
+# xmldsig:KeyInfoElement, xmldsig:TransformsElement, and
+# xmldsig:AlgorithmIdentifier. It does not declare those classes again.
+#
+# The encrypted-data element aligns with the XML element. Alignment is
+# ontology/alignment.ttl. This owner axiom is false of an encrypted-data
+# element as a document: a document has exactly one document element and
+# exactly one document type. The carrier may replace an element, element
+# content, or octets that are not an XML document. It is not a subclass of
+# an XML document. There is no document class in this namespace.
+# This module does not declare the XML element or the XML document.
+#
+# Canonicalization. c14n:Canonicalization, c14n:InclusiveCanonicalization,
+# and c14n:ExclusiveCanonicalization are imported events. This module does
+# not redeclare them and does not subclass a document with them.
+# Canonical XML 1.0, 15 March 2001, is not the inclusive event of 2 May 2008.
+#
+# Structures. This module uses no structures class. It does not import the
+# components module, does not load that file, and does not union it with the
+# validation module. The validation-run class is not declared. The
+# encrypted-data element declaration is a type in this namespace. It is not
+# an element and not a subclass of the element it classifies.
+#
+# Cipher algorithms are citations. RSA, AES, SHA, and the other named
+# algorithms are not implemented here. An output or algorithm name that is
+# only a citation stays recorded.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#encryption> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlenc#> ;
+    dc:title "gUFO-XML Encryption 1.1 syntax and encryption"@en ;
+    rdfs:comment """
+        Domain module. The publication is the 11 April 2013 Recommendation.
+        A ciphertext value is a quality. The encryption is an event.
+        The encrypted-data element aligns with the XML element and is not a document.
+        The element declaration is a type in this namespace, not an element.
+        Signature classes are not redeclared. Algorithms are not implemented here.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The document is the Recommendation. The language is the rule-set.
+# ---------------------------------------------------------------------------
+
+xmlenc:XmlEncryptionRecommendation a owl:Class , owl:NamedIndividual , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XML Encryption 1.1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XML Encryption syntax and processing. The tracked edition is 11 April 2013. Earlier drafts and the decryption transform are not this publication."@en ;
+    rdfs:comment "Object, then SubKind. The parent is markup:Recommendation. This publication is the document. A ciphertext value is not this publication, and the encryption is not this publication."@en ;
+    cov:clauseNumber "title" ;
+    cov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    cov:clauseNumber "sec-Introduction" .
+
+xmlenc:XmlEncryptionLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XML Encryption 1.1 language"@en ;
+    skos:definition "The rule-set of encryption syntax and processing stated by the 11 April 2013 Recommendation. The recommendation is an object. This language is the abstract individual those rules define."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a second publication."@en ;
+    cov:clauseNumber "abstract" .
+
+xmlenc:EncryptionNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "encryption namespace"@en ;
+    skos:definition "A namespace URI that this Recommendation assigns to encryption syntax or to algorithm identifiers it controls."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an expanded-name class from the Namespaces ontology, which this module does not import."@en ;
+    cov:clauseNumber "sec-Versions" .
+
+# ---------------------------------------------------------------------------
+# Syntax elements. The encrypted-data element aligns with the XML element.
+# It is not a subclass of an XML document. There is no document class.
+# ---------------------------------------------------------------------------
+
+xmlenc:EncryptionSyntaxElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "encryption syntax element"@en ;
+    skos:definition "An element of the encryption syntax. The encrypted-data element aligns with the XML element. None of these elements is a document."@en ;
+    rdfs:comment "Object, then Kind. The parent is gufo:FunctionalComplex. The encrypted-data element is not a subclass of an XML document. There is no document class in this namespace."@en ;
+    cov:clauseNumber "sec-Encryption-Syntax" .
+
+xmlenc:EncryptedTypeElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "EncryptedType element"@en ;
+    skos:definition "The abstract element type shared by encrypted data and an encrypted key. It carries a method, optional key information, cipher data, and optional properties."@en ;
+    rdfs:comment "Object, then SubKind. The element is not the encryption event and not the ciphertext quality."@en ;
+    cov:clauseNumber "sec-EncryptedType" .
+
+xmlenc:EncryptedDataElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptedTypeElement ;
+    owl:disjointWith xmlenc:encryptedDataElementDeclaration , xmlenc:PlaintextClassification , xmlenc:Encryption , xmlenc:Decryption , xml1:Document ;
+    rdfs:label "EncryptedData element"@en ;
+    skos:definition "The element that carries or references ciphertext for one encrypted data item. It aligns with the XML element. It is not a document."@en ;
+    rdfs:comment "Object, then SubKind. The element is not the encryption event, not the ciphertext quality, and not the element declaration. It is not a subclass of an XML document."@en ;
+    cov:clauseNumber "sec-EncryptedData" .
+
+xmlenc:EncryptedKeyElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptedTypeElement ;
+    owl:disjointWith xmlenc:EncryptedDataElement ;
+    rdfs:label "EncryptedKey element"@en ;
+    skos:definition "The element that carries or references ciphertext for a key, and that may list the data and keys that use it."@en ;
+    rdfs:comment "Object, then SubKind. The element is not the encryption event. It may be carried in the imported key-information element, which is not redeclared."@en ;
+    cov:clauseNumber "sec-EncryptedKey" .
+
+xmlenc:EncryptionMethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "EncryptionMethod element"@en ;
+    skos:definition "The element that names an encryption, key-transport, or key-agreement algorithm by a URI. The element does not implement that algorithm."@en ;
+    rdfs:comment "Object, then SubKind. RSA, AES, and the other named algorithms remain citations."@en ;
+    cov:clauseNumber "sec-EncryptionMethod" .
+
+xmlenc:CipherDataElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "CipherData element"@en ;
+    skos:definition "The element that holds either a cipher value or a cipher reference. The element is not the ciphertext quality."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-CipherData" .
+
+xmlenc:CipherValueElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    owl:disjointWith xmlenc:CiphertextValue ;
+    rdfs:label "CipherValue element"@en ;
+    skos:definition "The element that spells a ciphertext value as base64 text. The element is not the quality and not the encryption event."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-CipherData" .
+
+xmlenc:CipherReferenceElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "CipherReference element"@en ;
+    skos:definition "The element that refers to ciphertext stored outside the cipher value, with optional transforms."@en ;
+    rdfs:comment "Object, then SubKind. The transform list is the imported signature transforms element. That class is not redeclared. The fetch procedure is not a class."@en ;
+    cov:clauseNumber "sec-CipherReference" .
+
+xmlenc:DerivedKeyElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "DerivedKey element"@en ;
+    skos:definition "The element that names a master key and a key-derivation algorithm. The element does not compute the derived key."@en ;
+    rdfs:comment "Object, then SubKind. ConcatKDF and PBKDF2 are citations."@en ;
+    cov:clauseNumber "sec-DerivedKey" .
+
+xmlenc:ReferenceListElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "ReferenceList element"@en ;
+    skos:definition "The element that lists data references and key references identifying what an encrypted key is used for."@en ;
+    rdfs:comment "Object, then SubKind. The list is not a second key class."@en ;
+    cov:clauseNumber "sec-ReferenceList" .
+
+xmlenc:EncryptionPropertiesElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "EncryptionProperties element"@en ;
+    skos:definition "The element that collects additional claims about an encryption. The claims are not a second encryption event."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-EncryptionProperties" .
+
+xmlenc:AgreementMethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlenc:EncryptionSyntaxElement ;
+    rdfs:label "AgreementMethod element"@en ;
+    skos:definition "The element that names a key-agreement method. The element does not compute Diffie-Hellman or elliptic-curve agreement."@en ;
+    rdfs:comment "Object, then SubKind. The agreement algorithms are citations."@en ;
+    cov:clauseNumber "sec-Alg-KeyAgreement" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members (
+        xmlenc:EncryptedDataElement
+        xmlenc:EncryptedKeyElement
+        xmlenc:EncryptionMethodElement
+        xmlenc:CipherDataElement
+        xmlenc:CipherValueElement
+        xmlenc:CipherReferenceElement
+        xmlenc:DerivedKeyElement
+        xmlenc:ReferenceListElement
+        xmlenc:EncryptionPropertiesElement
+        xmlenc:AgreementMethodElement
+    ) ] .
+
+# ---------------------------------------------------------------------------
+# The ciphertext is a quality. It uses hasQualityValue. It is not the event.
+# ---------------------------------------------------------------------------
+
+xmlenc:CiphertextValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    owl:disjointWith xmlenc:Encryption , xmlenc:Decryption , xmlenc:CipherValueElement ;
+    rdfs:label "ciphertext value"@en ;
+    skos:definition "The quality that carries the encrypted octets. It is the result of encryption, and it is not itself the encryption."@en ;
+    rdfs:comment "Quality, then Kind. The literal is xmlenc:hasCiphertextValue, a subproperty of gufo:hasQualityValue. The quality is not an event and not the element that spells it."@en ;
+    cov:clauseNumber "sec-CipherData" .
+
+xmlenc:hasCiphertextValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xmlenc:CiphertextValue ;
+    rdfs:label "has ciphertext value"@en ;
+    skos:definition "The base64Binary literal of a ciphertext quality."@en ;
+    rdfs:comment "A subproperty of gufo:hasQualityValue. The domain is the quality, not the element and not the event. This property states no rdfs:range."@en ;
+    cov:clauseNumber "sec-CipherData" .
+
+xmlenc:inheresInEncryptedData a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain xmlenc:CiphertextValue ;
+    rdfs:range xmlenc:EncryptedDataElement ;
+    rdfs:label "inheres in encrypted data"@en ;
+    skos:definition "Relates a ciphertext value to the one encrypted-data element it qualifies."@en ;
+    cov:clauseNumber "sec-CipherData" .
+
+xmlenc:hasCiphertext a owl:ObjectProperty ;
+    rdfs:domain xmlenc:EncryptedDataElement ;
+    rdfs:range xmlenc:CiphertextValue ;
+    rdfs:label "has ciphertext"@en ;
+    skos:definition "Relates an encrypted-data element to a ciphertext value that inheres in it. The value is a quality. The relation is not the encryption event."@en ;
+    cov:clauseNumber "sec-EncryptedData" .
+
+xmlenc:keySize a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlenc:EncryptionMethodElement ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "key size"@en ;
+    skos:definition "The key-length parameter on an encryption method, in bits, when the algorithm identifier does not determine the length."@en ;
+    rdfs:comment "A literal on the method element. It is not a quality of the ciphertext and not an implementation of a cipher."@en ;
+    cov:clauseNumber "sec-Alg-KeyAgreement" .
+
+# ---------------------------------------------------------------------------
+# Events. The encryption is an event. The ciphertext is not that event.
+# ---------------------------------------------------------------------------
+
+xmlenc:Encryption a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmlenc:Decryption , xmlenc:CiphertextValue ;
+    rdfs:label "encryption"@en ;
+    skos:definition "An event in which octets are encrypted and a ciphertext value is produced."@en ;
+    rdfs:comment "Event, then EventType. The ciphertext produced is a quality. This event is not that quality, not the EncryptedData element, and not an application."@en ;
+    cov:clauseNumber "sec-Processing-Encryption" .
+
+xmlenc:Decryption a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmlenc:CiphertextValue ;
+    rdfs:label "decryption"@en ;
+    skos:definition "An event in which a ciphertext value is decrypted."@en ;
+    rdfs:comment "Event, then EventType. The ciphertext read is a quality. This event is not that quality."@en ;
+    cov:clauseNumber "sec-Processing-Decryption" .
+
+xmlenc:producesCiphertext a owl:ObjectProperty ;
+    rdfs:domain xmlenc:Encryption ;
+    rdfs:range xmlenc:CiphertextValue ;
+    rdfs:label "produces ciphertext"@en ;
+    skos:definition "Relates an encryption to the ciphertext quality it produces. The quality is not the event."@en ;
+    cov:clauseNumber "sec-Processing-Encryption" .
+
+xmlenc:appliesCanonicalization a owl:ObjectProperty ;
+    rdfs:domain xmlenc:Encryption ;
+    rdfs:range c14n:Canonicalization ;
+    rdfs:label "applies canonicalization"@en ;
+    skos:definition "Relates an encryption of XML to the canonicalization event used to serialize the octets that are encrypted."@en ;
+    rdfs:comment "The range is the imported event. This ontology does not redeclare canonicalization and does not make it a subclass of a document. Canonical XML 1.0 is not that inclusive event."@en ;
+    cov:clauseNumber "sec-Inclusive-Canonicalization" .
+
+xmlenc:carriedInKeyInfo a owl:ObjectProperty ;
+    rdfs:domain xmlenc:EncryptedKeyElement ;
+    rdfs:range xmldsig:KeyInfoElement ;
+    rdfs:label "carried in key info"@en ;
+    skos:definition "Relates an encrypted key to the key-information element that carries it."@en ;
+    rdfs:comment "The range is the imported signature class. That class is not redeclared."@en ;
+    cov:clauseNumber "sec-Extensions-to-KeyInfo" .
+
+xmlenc:usesTransforms a owl:ObjectProperty ;
+    rdfs:domain xmlenc:CipherReferenceElement ;
+    rdfs:range xmldsig:TransformsElement ;
+    rdfs:label "uses transforms"@en ;
+    skos:definition "Relates a cipher reference to the transform list applied before the referenced octets are used as ciphertext."@en ;
+    rdfs:comment "The range is the imported signature class. That class is not redeclared. The transform algorithms are citations."@en ;
+    cov:clauseNumber "sec-CipherReference" .
+
+# ---------------------------------------------------------------------------
+# Application, plaintext classifier, element declaration.
+# A classifying class is a gufo:Type. It is not an AbstractIndividualType
+# and not a subclass of the individual it classifies.
+# ---------------------------------------------------------------------------
+
+xmlenc:EncryptionApplication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "encryption application"@en ;
+    skos:definition "An implementation that can encrypt and decrypt for the algorithms this Recommendation requires. The application is not the encryption event."@en ;
+    rdfs:comment "Object, then Kind. A program is not an event."@en ;
+    cov:clauseNumber "sec-Editorial" ;
+    cov:clauseNumber "sec-Conformance" .
+
+xmlenc:performs a owl:ObjectProperty ;
+    rdfs:domain xmlenc:EncryptionApplication ;
+    rdfs:range xmlenc:Encryption ;
+    rdfs:label "performs"@en ;
+    skos:definition "Relates an application to an encryption it performs."@en ;
+    rdfs:comment "The application is the object. The encryption is the event."@en ;
+    cov:clauseNumber "sec-Editorial" .
+
+xmlenc:PlaintextClassification a owl:Class , gufo:Type ;
+    owl:disjointWith xmlenc:EncryptedDataElement , xmlenc:encryptedDataElementDeclaration , xml1:Element , xml1:Document ;
+    rdfs:label "plaintext classification"@en ;
+    skos:definition "A type that classifies the plaintext named by a Type attribute, such as an element, element content, or an octet stream. It is not that plaintext and not the encrypted-data element."@en ;
+    rdfs:comment "Types, then Type. Not an AbstractIndividualType. Not a subclass of the encrypted-data element, of the XML element, or of an XML document. There is no document class in this namespace."@en ;
+    cov:clauseNumber "sec-Type-Parameters" .
+
+xmlenc:hasPlaintextClassification a owl:ObjectProperty ;
+    rdfs:domain xmlenc:EncryptedDataElement ;
+    rdfs:range xmlenc:PlaintextClassification ;
+    rdfs:label "has plaintext classification"@en ;
+    skos:definition "Relates an encrypted-data element to the type that classifies its plaintext. The type is not the element."@en ;
+    cov:clauseNumber "sec-Type-Parameters" .
+
+xmlenc:encryptedDataElementDeclaration a owl:Class , gufo:Type ;
+    owl:disjointWith xmlenc:EncryptedDataElement , xmlenc:PlaintextClassification ;
+    rdfs:label "EncryptedData element declaration"@en ;
+    skos:definition "The element declaration for the EncryptedData element. It is a type. It is not an element and not the encryption event."@en ;
+    rdfs:comment "Types, then Type. Not an AbstractIndividualType. Not a subclass of the element it classifies. This ontology uses no structures class and does not redeclare one. The validation-run class is not declared."@en ;
+    cov:clauseNumber "sec-Schema" ;
+    cov:clauseNumber "sec-xsdSchema" .
