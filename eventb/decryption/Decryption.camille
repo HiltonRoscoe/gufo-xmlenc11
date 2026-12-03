@@ -1,0 +1,26 @@
+machine Decryption /* Clause 4.4 decrypts one ciphertext. The cleartext is absent until this event. The cleartext is not a second quality. */
+
+sees DecryptionOctets
+
+variables
+  phase /* Whether this ciphertext has been decrypted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event decrypt /* Clause 4.4. For one ciphertext, the octets are decrypted. */
+  any item
+  where
+  @grd_phase phase=pending
+  @grd_item item∈CipherItem
+  then
+  @act_phase phase ≔ decrypted
+  end
+
+end

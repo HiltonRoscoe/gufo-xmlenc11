@@ -14,6 +14,8 @@ A classifying class is a `gufo:Type`. It is not a `gufo:AbstractIndividualType` 
 
 The clause map is `docs/clause-map.md`.
 
+Event-B reads the same edition. `eventb/encryption/` is the encryption event and `eventb/decryption/` is the decryption event. Camille text is the source. `eventb/encryption-coverage.ttl` and `eventb/decryption-coverage.ttl` register those rows. `eventb/behavioral-coverage.ttl` registers every other clause. The registries import `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and leave the reasoned modules as they are. Markup, XML Signature 1.1, and XSD structures stay on their own developments. XML Signature's Event-B merge is `9a62228baf431e27b09ba6b7b1c9187d5956a08a`. A formula the Event-B fragment rejects is copied into the registry.
+
 ```bash
 ./mvnw test
 ```
