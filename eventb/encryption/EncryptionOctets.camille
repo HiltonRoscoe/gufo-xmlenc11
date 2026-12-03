@@ -1,0 +1,14 @@
+context EncryptionOctets /* One data item being encrypted. DataItem is the octet stream. Phase is machine state and is not a gUFO class. The cipher is not a constant of this context. The encryption module does not import this file. */
+
+sets
+  DataItem /* Octets presented to xmlenc:Encryption. The octets are not the EncryptedData element and not the ciphertext quality. */
+  Phase /* Whether this data item has been encrypted. */
+
+constants
+  pending
+  encrypted
+
+axioms
+  @phases partition(Phase,{pending},{encrypted}) /* The ciphertext quality is still absent, or the encryption has produced it. */
+
+end

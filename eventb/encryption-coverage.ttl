@@ -1,0 +1,75 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+
+# One encryption of one data item. Not part of the reasoned ontology. The
+# encryption module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#encryption-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Encryption encryption Event-B coverage"@en ;
+    rdfs:comment "Clause 4.3 of the 11 April 2013 recommendation. The development is eventb/encryption/. Super-encryption is the same event."@en .
+
+xmlenc:EventB-encrypt-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EncryptionOctets.buc" ;
+    ebcov:rodinElement "DataItem" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: none; class: Transition; claim: one data item is encrypted. The guard quantifies over that set. The set is not an enumeration and adds no member. The octets are not the EncryptedData element and not the ciphertext quality."@en ;
+    rdfs:label "encryption data item Event-B coverage"@en .
+
+xmlenc:EventB-encrypt-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EncryptionOctets.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: none; class: Transition; claim: phase is pending or encrypted. Enumerated machine state. Not a gUFO class and not a second ciphertext."@en ;
+    rdfs:label "encryption phase Event-B coverage"@en .
+
+xmlenc:EventB-encrypt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:clauseNumber "sec-eg-Super-Encryption" ;
+    ebcov:clauseNumber "sec-Processing" ;
+    ebcov:clauseNumber "sec-Processing-XML" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Encryption.bum" ;
+    ebcov:rodinElement "encrypt" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈DataItem" ;
+    ebcov:action "phase ≔ encrypted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=pending and one data item, then phase ≔ encrypted. Clause 4.3 encrypts the octets of that data item. The after-state is that the ciphertext quality has been produced. xmlenc:producesCiphertext stays the link from the event to the quality. Super-encryption is this same event and this same after-state. Encrypting XML is this event applied to octets the application has already serialized. The cipher algorithm stays a citation and is not a constant."@en ;
+    rdfs:label "encrypt Event-B coverage"@en .
+
+xmlenc:EventB-encrypt-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Encryption_flag.bum" ;
+    ebcov:rodinElement "encrypt" ;
+    ebcov:refines "encrypt" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈DataItem" ;
+    ebcov:action "phase ≔ encrypted" ;
+    ebcov:action "produced ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=pending and one data item, then phase ≔ encrypted and produced ≔ TRUE. The concrete event records the production. The flag is not a second ciphertext quality."@en ;
+    rdfs:label "encrypt refinement Event-B coverage"@en .
+
+xmlenc:EventB-encrypt-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Encryption_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=encrypted exactly when produced is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "encrypt gluing invariant"@en .
+
+xmlenc:EventB-encrypt-produced a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Encryption_flag.bum" ;
+    ebcov:rodinElement "produced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: none; class: Transition; claim: produced records that the ciphertext quality was produced. The flag is machine state. It is not xmlenc:CiphertextValue and not xmlenc:CipherValueElement."@en ;
+    rdfs:label "produced flag Event-B coverage"@en .

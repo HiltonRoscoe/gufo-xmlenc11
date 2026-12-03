@@ -1,0 +1,34 @@
+machine Decryption_flag /* Concrete flag for Decryption. phase is retained. recovered records that the cleartext octets were recovered. The gluing invariant is phase = decrypted exactly when recovered is TRUE. */
+
+refines Decryption
+
+sees DecryptionOctets
+
+variables
+  phase /* Retained from Decryption. */
+  recovered /* The cleartext octets have been recovered. Not a second quality and not the CipherValue element. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_recovered recovered∈BOOL
+  @glue phase=decrypted⇔recovered=TRUE /* Gluing invariant. The recovered cleartext is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_recovered recovered ≔ FALSE
+  end
+
+  event decrypt /* Same ciphertext as the abstract event, and record the recovery. */
+  refines decrypt
+  any item
+  where
+  @grd_phase phase=pending
+  @grd_item item∈CipherItem
+  then
+  @act_phase phase ≔ decrypted
+  @act_recovered recovered ≔ TRUE
+  end
+
+end
