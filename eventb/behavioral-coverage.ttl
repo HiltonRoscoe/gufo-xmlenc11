@@ -1,0 +1,435 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences other than the two developments. Not part of the reasoned
+# ontology. Does not import the encryption module. A classified sentence
+# takes its closure from https://hiltonroscoe.com/ns/gufo/xmlenc#encryption,
+# which imports the spine, which imports gUFO, markup, and XML Signature 1.1.
+# That signature ontology imports XML 1.0 and
+# https://hiltonroscoe.com/ns/gufo/c14n#canonicalization.
+# Markup, XML Signature, and XSD structures are not restated.
+# XML Signature's Event-B merge is 9a62228baf431e27b09ba6b7b1c9187d5956a08a.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Encryption Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Classification, shapes, undetermined readings, missing imports, and the formulas the Event-B fragment rejects. The encryption and decryption machines are not repeated."@en .
+
+xmlenc:EventB-unaddressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sotd" ;
+    ebcov:clauseNumber "toc" ;
+    ebcov:clauseNumber "sec-Acknowledgements" ;
+    ebcov:clauseNumber "sec-Security" ;
+    ebcov:clauseNumber "references" ;
+    ebcov:clauseNumber "normative-references" ;
+    ebcov:clauseNumber "informative-references" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses no term, and no class declared in https://hiltonroscoe.com/ns/gufo/xmlenc#encryption or in https://hiltonroscoe.com/ns/gufo/xmlenc# carries the clause number, so the closure document is not chosen. The status section, the contents list, and the acknowledgements name no event. The security overview names the considerations that follow. The reference annexes point at the citations already recorded."@en ;
+    rdfs:label "unaddressed Event-B coverage"@en .
+
+xmlenc:EventB-publication a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "title" ;
+    ebcov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    ebcov:clauseNumber "sec-Introduction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:XmlEncryptionRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#XmlEncryptionRecommendation; class: Classification; claim: subclass markup:Recommendation. The publication is the 11 April 2013 Recommendation. The ciphertext quality is not that publication, and the encryption is not that publication."@en ;
+    rdfs:label "publication Event-B coverage"@en .
+
+xmlenc:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:XmlEncryptionLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#XmlEncryptionLanguage; class: Classification; claim: subclass markup:FormalLanguage. The language is the rule-set. It is not a second publication."@en ;
+    rdfs:label "language Event-B coverage"@en .
+
+xmlenc:EventB-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Versions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptionNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionNamespace; class: Classification; claim: subclass gufo:AbstractIndividual. The namespace URI is that abstract individual. https://hiltonroscoe.com/ns/gufo/xmlns# is not imported."@en ;
+    rdfs:label "namespace Event-B coverage"@en .
+
+xmlenc:EventB-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Editorial" ;
+    ebcov:clauseNumber "sec-Conformance" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptionApplication ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionApplication; class: Classification; claim: subclass gufo:FunctionalComplex. The application performs xmlenc:Encryption. xmlenc:performs stays that link. The application is not the event. Conformance names which cited algorithms an application supports."@en ;
+    rdfs:label "application Event-B coverage"@en .
+
+xmlenc:EventB-syntax a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Encryption-Syntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptionSyntaxElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionSyntaxElement; class: Classification; claim: subclass gufo:FunctionalComplex. An encryption syntax element is not a document. The syntax elements are pairwise disjoint."@en ;
+    rdfs:label "syntax element Event-B coverage"@en .
+
+xmlenc:EventB-encrypted-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-EncryptedType" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptedTypeElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedTypeElement; class: Shape; claim: order xmlenc:EncryptionMethodElement, xmldsig:KeyInfoElement, xmlenc:CipherDataElement, xmlenc:EncryptionPropertiesElement. Those parts co-exist on one encrypted type. Key information and properties may be absent. The shape is not a phase. The element is not the encryption event and not the ciphertext quality."@en ;
+    rdfs:label "encrypted type shape Event-B coverage"@en .
+
+xmlenc:EventB-encrypted-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-EncryptedData" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptedDataElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedDataElement; class: Classification; claim: disjoint xmlenc:Encryption, xmlenc:Decryption, xmlenc:PlaintextClassification, xmlenc:encryptedDataElementDeclaration, xml1:Document. The element aligns with xml1:Element. It is not a subclass of that element and not a subclass of a document."@en ;
+    rdfs:label "encrypted data classification Event-B coverage"@en .
+
+xmlenc:EventB-replace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Intended-Processing" ;
+    ebcov:clauseNumber "sec-eg-Element" ;
+    ebcov:clauseNumber "sec-eg-Element-Content" ;
+    ebcov:clauseNumber "sec-eg-Element-Content-Character" ;
+    ebcov:clauseNumber "sec-EncryptedData" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptedDataElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedDataElement; class: Transition; claim: the host children lose the plaintext element or content and gain the encrypted-data element. The decryptor reverses that replacement. The formula is rejected: children ≔ (children ∖ {plain}) ∪ {carrier}. EventBText: not Event-B text at '∖' in children ≔ (children ∖ {plain}) ∪ {carrier}. The sentence is not weakened to a flag. The element and the plaintext stay distinct. There is no document class in this namespace."@en ;
+    rdfs:label "element replacement Event-B coverage"@en .
+
+xmlenc:EventB-utf8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Intended-Processing" ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:clauseNumber "sec-Text-Wrapping" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/utf8#. Element or content plaintext is serialized as UTF-8 in Normal Form C before encryption, and the wrapping tags are encoded in UTF-8. https://hiltonroscoe.com/ns/gufo/uax15# is also outside the closure. The application octets ≔ utf8(nfc(cleartext)) is accepted by the parser and is not a guard or an action, and it is not weakened to a flag."@en ;
+    rdfs:label "UTF-8 serialization Event-B coverage"@en .
+
+xmlenc:EventB-schema-validity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Intended-Processing" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptionApplication ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionApplication; class: Undetermined; claim: unresolved. An encryptor that follows the intended model is not required to leave the host schema-valid. The edition does not choose a validity after-state. https://hiltonroscoe.com/ns/gufo/xsdstr#components is not imported, and this ontology declares no validation run."@en ;
+    rdfs:label "schema validity Event-B coverage"@en .
+
+xmlenc:EventB-exi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Intended-Processing" ;
+    ebcov:clauseNumber "sec-Type-Parameters" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/exi#. An EXI cleartext is processed with EXI serialization in view. Support for that type is optional. The EXI ontology is outside the closure."@en ;
+    rdfs:label "EXI Event-B coverage"@en .
+
+xmlenc:EventB-illustrations a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Design" ;
+    ebcov:clauseNumber "sec-Overview" ;
+    ebcov:clauseNumber "sec-eg-Granularity" ;
+    ebcov:clauseNumber "sec-eg-Arbitrary-Data" ;
+    ebcov:clauseNumber "sec-Usage" ;
+    ebcov:clauseNumber "sec-eg-Symmetric-Key" ;
+    ebcov:clauseNumber "sec-eg-EncryptedKey" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptedDataElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedDataElement; class: Undetermined; claim: unresolved. The leaf addresses no term. The design philosophy, the overview, and the examples illustrate xmlenc:EncryptedDataElement, xmlenc:EncryptedKeyElement, and xmlenc:CiphertextValue. An arbitrary octet stream is not a document. A symmetric key sits in the imported key-information element. None of these examples adds a second event."@en ;
+    rdfs:label "illustrations Event-B coverage"@en .
+
+xmlenc:EventB-encrypted-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-EncryptedKey" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptedKeyElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedKeyElement; class: Classification; claim: disjoint xmlenc:EncryptedDataElement. The element carries ciphertext for a key and may list what uses it. It is not the encryption event. It may be carried in the imported key-information element."@en ;
+    rdfs:label "encrypted key Event-B coverage"@en .
+
+xmlenc:EventB-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-EncryptionMethod" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptionMethodElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionMethodElement; class: Classification; claim: the element names an algorithm URI and does not implement that algorithm. The identifier is the imported xmldsig:AlgorithmIdentifier. RSA, AES, and the other named algorithms remain citations."@en ;
+    rdfs:label "encryption method Event-B coverage"@en .
+
+xmlenc:EventB-cipher-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CipherData" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Classification; claim: disjoint xmlenc:Encryption, xmlenc:Decryption, xmlenc:CipherValueElement. The quality inheres in one encrypted-data element. xmlenc:hasCiphertextValue and xmlenc:inheresInEncryptedData stay functional. CipherData holds either a cipher value or a cipher reference. The element is not the quality."@en ;
+    rdfs:label "ciphertext quality Event-B coverage"@en .
+
+xmlenc:EventB-cipher-reference a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CipherReference" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:CipherReferenceElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CipherReferenceElement; class: Shape; claim: order the URI and xmldsig:TransformsElement. The transforms co-exist in the order the decryptor applies. The shape is not a phase. xmlenc:usesTransforms stays the link. The transform class is not redeclared. Dereferencing the URI is the XML Signature reference processing and is not restated."@en ;
+    rdfs:label "cipher reference shape Event-B coverage"@en .
+
+xmlenc:EventB-derived-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DerivedKey" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:DerivedKeyElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#DerivedKeyElement; class: Classification; claim: the element names a master key and a derivation algorithm and does not compute the derived key. ConcatKDF and PBKDF2 remain citations. The derived octets are not a second ciphertext quality."@en ;
+    rdfs:label "derived key Event-B coverage"@en .
+
+xmlenc:EventB-reference-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceList" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:ReferenceListElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#ReferenceListElement; class: Shape; claim: order the data references and the key references. Those references co-exist in one list. The shape is not a phase. The list is not a second key class."@en ;
+    rdfs:label "reference list shape Event-B coverage"@en .
+
+xmlenc:EventB-reference-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceList" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:ReferenceListElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#ReferenceListElement; class: Transition; claim: the list's children gain the data references and the key references. The formula is rejected: refs ≔ dataRefs ∪ keyRefs. EventBText: not Event-B text at '∪' in refs ≔ dataRefs ∪ keyRefs. The sentence is not weakened to a flag. The part order is the reference-list shape."@en ;
+    rdfs:label "reference list union Event-B coverage"@en .
+
+xmlenc:EventB-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-EncryptionProperties" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:EncryptionPropertiesElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionPropertiesElement; class: Classification; claim: the element collects additional claims and those claims are not a second encryption event."@en ;
+    rdfs:label "encryption properties Event-B coverage"@en .
+
+xmlenc:EventB-key-info a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Extensions-to-KeyInfo" ;
+    ebcov:clauseNumber "sec-ds-RetrievalMethod" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:KeyInfoElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement; class: Classification; claim: the key-information element is the imported signature class. xmlenc:carriedInKeyInfo stays the link. Same-document retrieval stays on that element. XML Signature's reference and key-information machines are not restated. No signature class is redeclared."@en ;
+    rdfs:label "key information Event-B coverage"@en .
+
+xmlenc:EventB-agreement a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Alg-KeyAgreement" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:AgreementMethodElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#AgreementMethodElement; class: Classification; claim: functional xmlenc:keySize. The element names a key-agreement method and does not compute Diffie-Hellman or elliptic-curve agreement. The key-size literal is not a quality of the ciphertext."@en ;
+    rdfs:label "agreement method Event-B coverage"@en .
+
+xmlenc:EventB-plaintext-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Type-Parameters" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:PlaintextClassification ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#PlaintextClassification; class: Classification; claim: disjoint xmlenc:EncryptedDataElement, xmlenc:encryptedDataElementDeclaration, xml1:Element, xml1:Document. The type classifies element, content, or an octet stream. It is not that plaintext. xmlenc:hasPlaintextClassification stays functional. Element and content name the XML productions. The individuals of those type URIs are not an OWL enumeration in this closure."@en ;
+    rdfs:label "plaintext classification Event-B coverage"@en .
+
+xmlenc:EventB-unknown-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Type-Parameters" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:PlaintextClassification ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#PlaintextClassification; class: Undetermined; claim: unresolved. An unknown or empty Type is a signal that the cleartext is an opaque octet stream whose processing is up to the application. The edition does not choose that processing."@en ;
+    rdfs:label "unknown type Event-B coverage"@en .
+
+xmlenc:EventB-representation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Encryption" ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CipherDataElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CipherDataElement; class: Undetermined; claim: unresolved. The encrypted octets are placed in a cipher value or described by a cipher reference. The edition requires one of those and does not choose which. Algorithm, parameter, and key selection is out of scope. Obtaining a cipher reference's octets is the XML Signature dereference and is not restated."@en ;
+    rdfs:label "cipher representation Event-B coverage"@en .
+
+xmlenc:EventB-marshalling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-XML" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptionApplication ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionApplication; class: Undetermined; claim: unresolved. The application marshals XML into the octets that encryption and decryption already use. How the application canonicalizes or compresses that XML is the application's choice. The encryption of those octets is the encryption machine."@en ;
+    rdfs:label "marshalling Event-B coverage"@en .
+
+xmlenc:EventB-decrypt-nodes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Decrypt-Imp" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The non-normative sketch parses the decrypted octets in a context and drops the wrapper nodes. The node-set is an XPath 1.0 value, and that ontology is outside the closure. The formula is rejected: nodes ≔ parsed ∖ {root,wrapper}. EventBText: not Event-B text at '∖' in nodes ≔ parsed ∖ {root,wrapper}. The sentence is not weakened to a flag. The decryption of the octets is the decryption machine."@en ;
+    rdfs:label "decrypt node-set Event-B coverage"@en .
+
+xmlenc:EventB-decrypt-replace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Decrypt-Replace-Imp" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptedDataElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedDataElement; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The non-normative replace sketch substitutes the decrypted node-set for the encrypted-data element. The result must match decrypting the element and reparsing the host serialization. The formula is rejected: host ≔ (host ∖ {encrypted}) ∪ decrypted. EventBText: not Event-B text at '∖' in host ≔ (host ∖ {encrypted}) ∪ decrypted. The sentence is not weakened to a flag. There is no document class in this namespace."@en ;
+    rdfs:label "decrypt and replace Event-B coverage"@en .
+
+xmlenc:EventB-canonicalization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Serializing-XML" ;
+    ebcov:clauseNumber "sec-Alg-Canonicalition" ;
+    ebcov:clauseNumber "sec-Inclusive-Canonicalization" ;
+    ebcov:clauseNumber "sec-Exclusive-Canonicalization" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:Canonicalization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; class: Classification; claim: the serialization events are the imported inclusive and exclusive canonicalization events. xmlenc:appliesCanonicalization stays the link. Canonical XML 1.0 of 15 March 2001 is a citation and is not the inclusive event of 2 May 2008. The octet procedure is not restated, and neither event is a document."@en ;
+    rdfs:label "canonicalization Event-B coverage"@en .
+
+xmlenc:EventB-empty-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Default-Namespace-Considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:Canonicalization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; class: Transition; claim: an encryption serializer emits an empty default-namespace declaration where canonicalization would suppress it. The formula is rejected: serialized ≔ left ⌢ emptyDefault ⌢ right. EventBText: not Event-B text at '⌢' in serialized ≔ left ⌢ emptyDefault ⌢ right. The sentence is not weakened to a flag. The imported canonicalization event is not restated and is not a second namespace class."@en ;
+    rdfs:label "empty default namespace Event-B coverage"@en .
+
+xmlenc:EventB-xml-attributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-XML-Attribute-Considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; carrier: none; class: Undetermined; claim: unresolved. The edition asks applications to avoid a fragment that depends on xml:base, xml:lang, or xml:space, or else to give those attributes non-empty values. An empty xml:base or xml:space keeps a contextual reading. The edition does not choose one after-state. https://hiltonroscoe.com/ns/gufo/xmlbase# is outside the closure."@en ;
+    rdfs:label "xml attribute serialization Event-B coverage"@en .
+
+xmlenc:EventB-text-wrap a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Text-Wrapping" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. Wrapping emits a document type, a dummy start-tag, the text, and a dummy end-tag so a fragment can be parsed as an external entity. The formula is rejected: wrapped ≔ doctype ⌢ start ⌢ text ⌢ end. EventBText: not Event-B text at '⌢' in wrapped ≔ doctype ⌢ start ⌢ text ⌢ end. The sentence is not weakened to a flag. The dummy root is not a document class. The encryption remains xmlenc:Encryption."@en ;
+    rdfs:label "text wrapping Event-B coverage"@en .
+
+xmlenc:EventB-algorithms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Algorithms" ;
+    ebcov:clauseNumber "sec-AlgID" ;
+    ebcov:clauseNumber "sec-Table-of-Algorithms" ;
+    ebcov:clauseNumber "sec-Alg-Block" ;
+    ebcov:clauseNumber "sec-Alg-KeyDerivation" ;
+    ebcov:clauseNumber "sec-PBKDF2" ;
+    ebcov:clauseNumber "sec-Alg-KeyTransport" ;
+    ebcov:clauseNumber "sec-Alg-SymmetricKeyWrap" ;
+    ebcov:clauseNumber "sec-Alg-MessageDigest" ;
+    ebcov:clauseNumber "sec-SHA1" ;
+    ebcov:clauseNumber "sec-SHA256" ;
+    ebcov:clauseNumber "sec-SHA384" ;
+    ebcov:clauseNumber "sec-SHA512" ;
+    ebcov:clauseNumber "sec-RIPEMD-160" ;
+    ebcov:clauseNumber "sec-DHKeyValue" ;
+    ebcov:clauseNumber "sec-DHKeyAgreementExplicitKDF" ;
+    ebcov:clauseNumber "sec-ECCKeyValue" ;
+    ebcov:clauseNumber "sec-ECDH-ES" ;
+    ebcov:clauseNumber "reserved-algorithm-identifiers" ;
+    ebcov:clauseNumber "sec-kw-aes-with-pad" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:AlgorithmIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#AlgorithmIdentifier; class: Classification; claim: the algorithm URI is the imported identifier and the cipher stays a citation. Triple DES, AES, RSA, ConcatKDF, PBKDF2, the SHA family, RIPEMD-160, Diffie-Hellman, elliptic curves, and the reserved identifiers are recorded in the citation module. None is an OWL implementation. The ciphertext remains xmlenc:CiphertextValue. A digest is not that quality. ECDH-ES names the P-256 curve and ConcatKDF as citations. The explicit and legacy derivation functions are not a second encryption event."@en ;
+    rdfs:label "algorithm citations Event-B coverage"@en .
+
+xmlenc:EventB-padding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Padding" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: padding suffixes the plaintext with N-1 arbitrary octets and a final octet whose value is N, and decryption strips that many octets. The formula is rejected: padded ≔ plain ⌢ pad. EventBText: not Event-B text at '⌢' in padded ≔ plain ⌢ pad. The sentence is not weakened to a flag. The padding steps are not a class."@en ;
+    rdfs:label "padding Event-B coverage"@en .
+
+xmlenc:EventB-iv-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-tripledes-cbc" ;
+    ebcov:clauseNumber "sec-AES" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: the ciphertext octets are prefixed by the initialization vector and then base64-encoded when written as XML. The formula is rejected: output ≔ iv ⌢ cipher. EventBText: not Event-B text at '⌢' in output ≔ iv ⌢ cipher. The sentence is not weakened to a flag. Triple DES and AES remain citations."@en ;
+    rdfs:label "initialization vector prefix Event-B coverage"@en .
+
+xmlenc:EventB-gcm-layout a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-AES-GCM" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: AES-GCM lays the initialization vector, the encrypted octets, and the authentication tag out in that order, with no padding. The formula is rejected: output ≔ iv ⌢ cipher ⌢ tag. EventBText: not Event-B text at '⌢' in output ≔ iv ⌢ cipher ⌢ tag. The sentence is not weakened to a flag. AES-GCM remains a citation."@en ;
+    rdfs:label "GCM layout Event-B coverage"@en .
+
+xmlenc:EventB-gcm-tag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-AES-GCM" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: decryption fails when the computed authentication tag differs from the tag in the ciphertext. The formula is rejected: computed≠specified. EventBText: not Event-B text at '≠' in computed≠specified. The sentence is not weakened to a flag."@en ;
+    rdfs:label "GCM tag comparison Event-B coverage"@en .
+
+xmlenc:EventB-stream-xor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Alg-Stream" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: a stream cipher XORs the keystream with the plaintext to produce the ciphertext, and with the ciphertext to produce the plaintext. The formula is rejected: cipher ≔ plain ⊕ stream. EventBText: not Event-B text at '⊕' in cipher ≔ plain ⊕ stream. The sentence is not weakened to a flag. No stream cipher is defined here."@en ;
+    rdfs:label "stream XOR Event-B coverage"@en .
+
+xmlenc:EventB-key-size a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Alg-Stream" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptionMethodElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionMethodElement; class: Transition; claim: encryption reports an error when the apparent key size disagrees with the KeySize parameter. The formula is rejected: keySize≠apparent. EventBText: not Event-B text at '≠' in keySize≠apparent. The sentence is not weakened to a flag. xmlenc:keySize stays the functional literal."@en ;
+    rdfs:label "key size disagreement Event-B coverage"@en .
+
+xmlenc:EventB-concat-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ConcatKDF" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:DerivedKeyElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#DerivedKeyElement; class: Transition; claim: a ConcatKDF bit string is padded with zero bits to a whole octet and then prefixed by a count octet. The formula is rejected: encoded ≔ count ⌢ octets. EventBText: not Event-B text at '⌢' in encoded ≔ count ⌢ octets. The companion formula padded ≔ bits ⌢ zeros is rejected the same way: not Event-B text at '⌢' in padded ≔ bits ⌢ zeros. Neither sentence is weakened to a flag. ConcatKDF and the hash stay citations."@en ;
+    rdfs:label "ConcatKDF encoding Event-B coverage"@en .
+
+xmlenc:EventB-rsa-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-RSA-1_5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptedKeyElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptedKeyElement; class: Transition; claim: RSA version 1.5 transport is limited to 192-bit Triple DES keys. The formula is rejected: bits=192. EventBText: not Event-B text at '1' in bits=192. The sentence is not weakened to a flag. RSA remains a citation. The ciphertext remains xmlenc:CiphertextValue."@en ;
+    rdfs:label "RSA 1.5 key length Event-B coverage"@en .
+
+xmlenc:EventB-oaep-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-RSA-OAEP" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptionMethodElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionMethodElement; class: Transition; claim: the mask-generation element is omitted when the default applies. The formula is rejected: children ≔ children ∖ {mgf}. EventBText: not Event-B text at '∖' in children ≔ children ∖ {mgf}. The sentence is not weakened to a flag. RSA-OAEP remains a citation."@en ;
+    rdfs:label "OAEP default mask Event-B coverage"@en .
+
+xmlenc:EventB-dh-secret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DHKeyAgreement" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:AgreementMethodElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#AgreementMethodElement; class: Transition; claim: the parties compute the shared secret ZZ from the generator, the two private exponents, and the prime, and leading zero bytes keep ZZ the same length as the prime. The formula is rejected: zz ≔ (g ** (x * y)) mod p. EventBText: not Event-B text at '*' in zz ≔ (g ** (x * y)) mod p. The size bound is also rejected: pBits<512. EventBText: not Event-B text at '<' in pBits<512. Neither sentence is weakened to a flag. Diffie-Hellman remains a citation."@en ;
+    rdfs:label "Diffie-Hellman secret Event-B coverage"@en .
+
+xmlenc:EventB-legacy-kdf a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DHKeyAgreementLegacyKDF" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:AgreementMethodElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#AgreementMethodElement; class: Transition; claim: the legacy derivation digests the shared secret, a counter, the encryption algorithm identifier, the nonce, and the key size, and concatenates those blocks. The formula is rejected: km ≔ digest(zz ⌢ counter ⌢ alg ⌢ nonce ⌢ keySize). EventBText: not Event-B text at '⌢' in km ≔ digest(zz ⌢ counter ⌢ alg ⌢ nonce ⌢ keySize). The sentence is not weakened to a flag. The hash stays a citation."@en ;
+    rdfs:label "legacy key derivation Event-B coverage"@en .
+
+xmlenc:EventB-wrap-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-kw-tripledes" ;
+    ebcov:clauseNumber "sec-kw-aes" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: Triple DES key wrap is required for 168-bit keys and AES key wrap is required for 128-bit and 256-bit keys. The formulas are rejected: bits=128, bits=168, and bits=256. EventBText: not Event-B text at '1' in bits=128. EventBText: not Event-B text at '1' in bits=168. EventBText: not Event-B text at '2' in bits=256. The sentence is not weakened to a flag. The wrap algorithms remain citations."@en ;
+    rdfs:label "key wrap lengths Event-B coverage"@en .
+
+xmlenc:EventB-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-chosen-ciphertext-attacks" ;
+    ebcov:clauseNumber "sec-edata-attacks" ;
+    ebcov:clauseNumber "sec-bleichenbacher-attack" ;
+    ebcov:clauseNumber "sec-backwards-compatibility-attacks" ;
+    ebcov:clauseNumber "sec-InformationRevealed" ;
+    ebcov:clauseNumber "sec-Nonce" ;
+    ebcov:clauseNumber "sec-Denial" ;
+    ebcov:clauseNumber "sec-Unsafe-Content" ;
+    ebcov:clauseNumber "sec-Errors" ;
+    ebcov:clauseNumber "sec-TimingAttacks" ;
+    ebcov:clauseNumber "sec-cbcBlockEncryptionAttacks" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:Encryption ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#Encryption; class: Undetermined; claim: unresolved. The security considerations are guidance about encryption, decryption, the ciphertext quality, the encrypted key, and the application. They do not choose a single after-state. A nonce is a parameter of the cited cipher. Error text is not a class. The attack steps are not a cipher class."@en ;
+    rdfs:label "security guidance Event-B coverage"@en .
+
+xmlenc:EventB-sign-and-encrypt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Sign-with-Encrypt" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: none; class: Undetermined; claim: unresolved. Combining a signature and encryption is an application issue and out of scope. The recommendations do not choose a single after-state. The signing event is the imported signature event, and XML Signature's Event-B machines are not restated. The decryption transform is another recommendation."@en ;
+    rdfs:label "sign and encrypt Event-B coverage"@en .
+
+xmlenc:EventB-media-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-MediaType" ;
+    ebcov:clauseNumber "sec-MediaType-Introduction" ;
+    ebcov:clauseNumber "sec-MediaType-Registration" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:EncryptionSyntaxElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#EncryptionSyntaxElement; class: Classification; claim: the application/xenc+xml name is used when the root element is encryption syntax. The leaf addresses no term, and no class carries this clause number, so the closure document is not chosen and the sentence stays recorded. There is no document class. The carrier of the name is xmlenc:EncryptionSyntaxElement."@en ;
+    rdfs:label "media type Event-B coverage"@en .
+
+xmlenc:EventB-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Schema" ;
+    ebcov:clauseNumber "sec-xsdSchema" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlenc:encryptedDataElementDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#encryptedDataElementDeclaration; class: Classification; claim: disjoint xmlenc:EncryptedDataElement, xmlenc:PlaintextClassification. The declaration is a type. It is not an element and not a subclass of the element it classifies. This ontology uses no structures class."@en ;
+    rdfs:label "element declaration Event-B coverage"@en .
+
+xmlenc:EventB-relaxng a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-rngSchema" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlenc:encryptedDataElementDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#encryptedDataElementDeclaration; class: Classification; claim: the RELAX NG schema spells the same encrypted-data element. The leaf addresses no term, so the closure document is not chosen and the sentence stays recorded. RELAX NG is not a second declaration class."@en ;
+    rdfs:label "RELAX NG Event-B coverage"@en .

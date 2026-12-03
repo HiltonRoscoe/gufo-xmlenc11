@@ -1,0 +1,73 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlenc: <https://hiltonroscoe.com/ns/gufo/xmlenc#> .
+
+# One decryption of one ciphertext. Not part of the reasoned ontology. The
+# encryption module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmlenc#decryption-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Encryption decryption Event-B coverage"@en ;
+    rdfs:comment "Clause 4.4 of the 11 April 2013 recommendation. The development is eventb/decryption/."@en .
+
+xmlenc:EventB-decrypt-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DecryptionOctets.buc" ;
+    ebcov:rodinElement "CipherItem" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: none; class: Transition; claim: one ciphertext is decrypted. The guard quantifies over that set. The set is not an enumeration and adds no member. The octets are not the CipherValue element."@en ;
+    rdfs:label "decryption ciphertext Event-B coverage"@en .
+
+xmlenc:EventB-decrypt-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DecryptionOctets.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: none; class: Transition; claim: phase is pending or decrypted. Enumerated machine state. Not a gUFO class and not a second cleartext."@en ;
+    rdfs:label "decryption phase Event-B coverage"@en .
+
+xmlenc:EventB-decrypt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:clauseNumber "sec-Processing" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Decryption.bum" ;
+    ebcov:rodinElement "decrypt" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈CipherItem" ;
+    ebcov:action "phase ≔ decrypted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=pending and one ciphertext, then phase ≔ decrypted. Clause 4.4 decrypts the octets of that ciphertext quality. The cleartext octets are not a second quality. The cipher algorithm stays a citation and is not a constant."@en ;
+    rdfs:label "decrypt Event-B coverage"@en .
+
+xmlenc:EventB-decrypt-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Decryption_flag.bum" ;
+    ebcov:rodinElement "decrypt" ;
+    ebcov:refines "decrypt" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈CipherItem" ;
+    ebcov:action "phase ≔ decrypted" ;
+    ebcov:action "recovered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=pending and one ciphertext, then phase ≔ decrypted and recovered ≔ TRUE. The concrete event records the recovery. The flag is not a second quality."@en ;
+    rdfs:label "decrypt refinement Event-B coverage"@en .
+
+xmlenc:EventB-decrypt-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlenc:CiphertextValue ;
+    ebcov:rodinComponent "Decryption_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: https://hiltonroscoe.com/ns/gufo/xmlenc#CiphertextValue; class: Transition; claim: phase=decrypted exactly when recovered is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "decrypt gluing invariant"@en .
+
+xmlenc:EventB-decrypt-recovered a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Processing-Decryption" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Decryption_flag.bum" ;
+    ebcov:rodinElement "recovered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlenc#Decryption; carrier: none; class: Transition; claim: recovered records that the cleartext octets were recovered. The flag is machine state. It is not xmlenc:CiphertextValue and not a cleartext class."@en ;
+    rdfs:label "recovered flag Event-B coverage"@en .
