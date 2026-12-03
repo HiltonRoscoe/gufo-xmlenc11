@@ -1,0 +1,14 @@
+context DecryptionOctets /* One ciphertext being decrypted. CipherItem is the ciphertext quality's octets. Phase is machine state and is not a gUFO class. The cipher is not a constant of this context. The encryption module does not import this file. */
+
+sets
+  CipherItem /* Octets of one xmlenc:CiphertextValue. The octets are not the encryption event and not the CipherValue element. */
+  Phase /* Whether this ciphertext has been decrypted. */
+
+constants
+  pending
+  decrypted
+
+axioms
+  @phases partition(Phase,{pending},{decrypted}) /* The cleartext is still absent, or decryption has recovered it. */
+
+end

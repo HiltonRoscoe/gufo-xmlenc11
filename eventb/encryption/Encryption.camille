@@ -1,0 +1,26 @@
+machine Encryption /* Clause 4.3 encrypts one data item. The ciphertext quality is absent until this event. Super-encryption is this same event. */
+
+sees EncryptionOctets
+
+variables
+  phase /* Whether this data item has been encrypted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event encrypt /* Clause 4.3. For one data item, the octets are encrypted and the ciphertext quality is produced. */
+  any item
+  where
+  @grd_phase phase=pending
+  @grd_item item∈DataItem
+  then
+  @act_phase phase ≔ encrypted
+  end
+
+end
