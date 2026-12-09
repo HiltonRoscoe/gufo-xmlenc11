@@ -6,7 +6,7 @@
 # not import the components module. The repaired components document is
 # 8382c64c0db3ab3e34429a59ae107d6497d73014 and is not loaded. The older pin
 # 77beeda9d0cd3df1c685ccb9f5488ac4672c5889 is not imported for that module.
-gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3
+gufo-coverage=78c7a9016b9d89da869110639160a4eefba1274b
 gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9
 gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12
 gufo-citation=86932e75c598a6fb8d0998c6cad8c98d72f4bdb5
