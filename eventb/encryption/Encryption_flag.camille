@@ -1,0 +1,34 @@
+machine Encryption_flag /* Concrete flag for Encryption. phase is retained. produced records that the ciphertext quality was produced. The gluing invariant is phase = encrypted exactly when produced is TRUE. */
+
+refines Encryption
+
+sees EncryptionOctets
+
+variables
+  phase /* Retained from Encryption. */
+  produced /* The ciphertext quality has been produced. Not a second quality and not the EncryptedData element. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_produced produced∈BOOL
+  @glue phase=encrypted⇔produced=TRUE /* Gluing invariant. The produced ciphertext is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_produced produced ≔ FALSE
+  end
+
+  event encrypt /* Same data item as the abstract event, and record the ciphertext. */
+  refines encrypt
+  any item
+  where
+  @grd_phase phase=pending
+  @grd_item item∈DataItem
+  then
+  @act_phase phase ≔ encrypted
+  @act_produced produced ≔ TRUE
+  end
+
+end
